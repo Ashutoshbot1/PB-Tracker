@@ -1,0 +1,25 @@
+{
+  "name": "pb-tracker",
+  "version": "1.0.0",
+  "description": "PB-Tracker is a gym workout log for you and your friends. Record the exercises you did, the reps in each set, and how each set felt. Keep a workout for yourself or share it with a link.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ashutoshbot1/PB-Tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Ashutoshbot1/PB-Tracker/issues"
+  },
+  "homepage": "https://github.com/Ashutoshbot1/PB-Tracker#readme",
+  "private": true,
+  "workspaces": [
+    "backend"
+  ]
+}
