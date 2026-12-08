@@ -7,6 +7,7 @@ const port = z.coerce.number().int().min(1).max(65535);
 
 const envSchema = z.object({
   PORT: port,
+  GOOGLE_CLIENT_ID: z.string().trim().min(1),
   DB_HOST: z.string().trim().min(1),
   DB_PORT: port,
   POSTGRES_DB: z.string().trim().min(1),
