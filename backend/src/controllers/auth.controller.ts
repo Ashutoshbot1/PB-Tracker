@@ -1,7 +1,11 @@
 import type { Request, Response } from "express";
-import { verifyGoogleIdToken } from "../services/google-auth.service.js";
+import {
+  verifyGoogleIdToken,
+  resolveGoogleUserId,
+} from "../services/google-auth.service.js";
 
 export const googleAuthVerifiction = async (req: Request, res: Response) => {
-  const data = req.body;
-  const sub = await verifyGoogleIdToken(data.idToken);
+  const { idToken } = req.body;
+  const userInfo = await verifyGoogleIdToken(idToken);
+  const userId = await resolveGoogleUserId(userInfo);
 };
