@@ -2,6 +2,7 @@ import Router from "express";
 import {
   getCurrentUser,
   googleAuthVerifiction,
+  logout,
 } from "../controllers/auth.controller.js";
 import { validateWithZod } from "../middlewares/validation.middleware.js";
 import { googleAuthSchema } from "../schemas/auth.schema.js";
@@ -17,4 +18,5 @@ router.post(
 
 router.get("/me", requireAuth, getCurrentUser);
 
+router.post("/logout", logout);
 export default router;

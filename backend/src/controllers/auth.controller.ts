@@ -3,7 +3,7 @@ import {
   verifyGoogleIdToken,
   resolveGoogleUserId,
 } from "../services/google-auth.service.js";
-import { createSession } from "../services/session.service.js";
+import { createSession, deleteSession } from "../services/session.service.js";
 
 export const googleAuthVerifiction = async (req: Request, res: Response) => {
   const { idToken } = req.body;
@@ -25,4 +25,13 @@ export const getCurrentUser = async (_req: Request, res: Response) => {
   res.status(200).json({
     userId,
   });
+};
+
+export const logout = async (req: Request, res: Response) => {
+  const sessionToken = req.cookies.sessionToken;
+
+  if (sessionToken) await deleteSession(sessionToken);
+
+  res.clearCookie("sessionToken");
+  res.status(204).end();
 };
