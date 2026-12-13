@@ -16,3 +16,7 @@ export const getSessionUserId = async (
   const sessionId = await redisClient.get(`session:${sessionToken}`);
   return sessionId ? Number(sessionId) : null;
 };
+
+export const deleteSession = async (sessionToken: string): Promise<void> => {
+  await redisClient.del(`session:${sessionToken}`);
+};
