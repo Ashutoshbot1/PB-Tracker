@@ -1,3 +1,4 @@
+import { findExercisesByWorkoutId } from "../repositories/exercise.repository.js";
 import {
   findWorkoutByIdForViewer,
   findWorkoutsByUserId,
@@ -6,6 +7,7 @@ import {
 import type {
   CreatedWorkout,
   InsertWorkoutData,
+  WorkoutDetail,
 } from "../types/workout.type.js";
 
 export const createWorkout = async (
@@ -26,7 +28,11 @@ export const getWorkoutsByUserId = async (
 export const getWorkoutByIdForViewer = async (
   workoutId: number,
   userId: number,
-): Promise<CreatedWorkout | null> => {
+): Promise<WorkoutDetail | null> => {
   const workout = await findWorkoutByIdForViewer(workoutId, userId);
-  return workout;
+  if (workout === null) {
+    return null;
+  }
+  const exercises = await findExercisesByWorkoutId(workoutId);
+  return { ...workout, exercises };
 };

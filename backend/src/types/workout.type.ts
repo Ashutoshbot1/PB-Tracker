@@ -1,3 +1,5 @@
+import type { WorkoutExercise } from "./exercise.type.js";
+
 export interface CreateWorkoutBody {
   isPublic: boolean;
   title: string;
@@ -14,4 +16,8 @@ export interface CreatedWorkout {
   isPublic: boolean;
   title: string;
   description: string | null;
+}
+
+export interface WorkoutDetail extends CreatedWorkout {
+  exercises: WorkoutExercise[];
 }
