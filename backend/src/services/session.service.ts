@@ -9,3 +9,10 @@ export const createSession = async (userId: number): Promise<string> => {
 
   return sessionToken;
 };
+
+export const getSessionUserId = async (
+  sessionToken: string,
+): Promise<number | null> => {
+  const sessionId = await redisClient.get(`session:${sessionToken}`);
+  return sessionId ? Number(sessionId) : null;
+};
