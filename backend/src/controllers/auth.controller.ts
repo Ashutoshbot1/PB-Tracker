@@ -30,7 +30,8 @@ export const getCurrentUser = async (_req: Request, res: Response) => {
 export const logout = async (req: Request, res: Response) => {
   const sessionToken = req.cookies.sessionToken;
 
-  if (sessionToken) await deleteSession(sessionToken);
+  if (sessionToken && typeof sessionToken === "string")
+    await deleteSession(sessionToken);
 
   res.clearCookie("sessionToken");
   res.status(204).end();
