@@ -1,0 +1,11 @@
+import { randomBytes } from "node:crypto";
+import { redisClient } from "../config/redis.js";
+
+export const createSession = async (userId: number): Promise<string> => {
+  const sessionToken = randomBytes(32).toString("hex");
+  await redisClient.set(`session:${sessionToken}`, String(userId), {
+    expiration: { type: "EX", value: 3600 },
+  });
+
+  return sessionToken;
+};
