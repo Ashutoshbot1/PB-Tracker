@@ -8,7 +8,7 @@ export interface InsertWorkoutData extends CreateWorkoutBody {
   userId: number;
 }
 
-export interface CreatedWorkoutResponse {
+export interface CreatedWorkout {
   id: number;
   userId: number;
   isPublic: boolean;

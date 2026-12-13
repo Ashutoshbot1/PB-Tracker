@@ -1,14 +1,14 @@
 import { pool } from "../config/db.js";
 import type {
-  CreatedWorkoutResponse,
+  CreatedWorkout,
   InsertWorkoutData,
 } from "../types/workout.type.js";
 
-export const addWorkout = async (
+export const insertWorkout = async (
   workoutData: InsertWorkoutData,
-): Promise<CreatedWorkoutResponse | null> => {
+): Promise<CreatedWorkout | null> => {
   const { userId, title, description, isPublic } = workoutData;
-  const { rows } = await pool.query<CreatedWorkoutResponse>(
+  const { rows } = await pool.query<CreatedWorkout>(
     `INSERT INTO workouts(user_id, is_public, title, description) VALUES ($1, $2,$3,$4) RETURNING id, user_id AS "userId", is_public AS "isPublic", title, description`,
     [userId, isPublic, title, description],
   );

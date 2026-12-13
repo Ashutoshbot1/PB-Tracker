@@ -1,12 +1,12 @@
-import { addWorkout } from "../repositories/workout.repository.js";
+import { insertWorkout } from "../repositories/workout.repository.js";
 import type {
-  CreatedWorkoutResponse,
+  CreatedWorkout,
   InsertWorkoutData,
 } from "../types/workout.type.js";
 
 export const createWorkout = async (
   workoutData: InsertWorkoutData,
-): Promise<CreatedWorkoutResponse | null> => {
-  const workout = await addWorkout(workoutData);
+): Promise<CreatedWorkout | null> => {
+  const workout = await insertWorkout(workoutData);
   return workout;
 };
