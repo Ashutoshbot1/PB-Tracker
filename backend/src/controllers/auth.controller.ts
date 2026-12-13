@@ -18,3 +18,11 @@ export const googleAuthVerifiction = async (req: Request, res: Response) => {
   });
   res.status(200).json({ success: true });
 };
+
+export const getCurrentUser = async (_req: Request, res: Response) => {
+  const userId = res.locals.userId;
+
+  res.status(200).send({
+    userId,
+  });
+};

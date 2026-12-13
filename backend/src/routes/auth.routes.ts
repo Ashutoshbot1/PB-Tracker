@@ -1,7 +1,11 @@
 import Router from "express";
-import { googleAuthVerifiction } from "../controllers/auth.controller.js";
+import {
+  getCurrentUser,
+  googleAuthVerifiction,
+} from "../controllers/auth.controller.js";
 import { validateWithZod } from "../middlewares/validation.middleware.js";
 import { googleAuthSchema } from "../schemas/auth.schema.js";
+import { requireAuth } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
@@ -10,5 +14,7 @@ router.post(
   validateWithZod(googleAuthSchema),
   googleAuthVerifiction,
 );
+
+router.get("/me", requireAuth, getCurrentUser);
 
 export default router;
