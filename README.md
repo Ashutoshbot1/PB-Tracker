@@ -21,7 +21,7 @@ PB-Tracker is a gym workout log for you and your friends. Record the exercises y
 
 ## Sharing with friends
 
-Each person manages their own workouts. Workouts start private. The owner can share a workout with a public, read-only link that opens without signing in. If the owner turns sharing off, the workout stops being accessible through that link.
+Each person manages their own workouts. Workouts start private. The owner can share a workout with a read-only link that other signed-in users can open. If the owner turns sharing off, the workout stops being accessible through that link.
 
 ## Repository layout
 

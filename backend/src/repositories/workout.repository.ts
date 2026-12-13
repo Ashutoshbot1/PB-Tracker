@@ -29,3 +29,15 @@ export const findWorkoutsByUserId = async (
 
   return rows;
 };
+
+export const findWorkoutByIdForViewer = async (
+  workoutId: number,
+  viewerId: number,
+): Promise<CreatedWorkout | null> => {
+  const { rows } = await pool.query<CreatedWorkout>(
+    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description FROM workouts WHERE id = $1 AND (user_id = $2 OR is_public = true)`,
+    [workoutId, viewerId],
+  );
+
+  return rows[0] ?? null;
+};

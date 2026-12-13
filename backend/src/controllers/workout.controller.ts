@@ -2,8 +2,10 @@ import type { Request, Response } from "express";
 import {
   createWorkout as createWorkoutService,
   getWorkoutsByUserId as getWorkoutsByUserIdService,
+  getWorkoutByIdForViewer as getWorkoutByIdForViewerService,
 } from "../services/workout.service.js";
 import type { CreateWorkoutBody } from "../types/workout.type.js";
+import { NotFoundError } from "../errors/not-found.error.js";
 
 export const createWorkout = async (
   req: Request<unknown, unknown, CreateWorkoutBody>,
@@ -34,5 +36,22 @@ export const getWorkoutsByUserId = async (_req: Request, res: Response) => {
     status: "ok",
     message: "Workouts found successfully!",
     data: workouts,
+  });
+};
+
+export const getWorkoutByIdForViewer = async (_req: Request, res: Response) => {
+  const userId = res.locals.userId;
+  const workoutId = res.locals.validatedParams.id;
+
+  const workout = await getWorkoutByIdForViewerService(workoutId, userId);
+
+  if (!workout) {
+    throw new NotFoundError("Workout not found");
+  }
+
+  res.status(200).json({
+    status: "ok",
+    message: "Workout found successfully!",
+    data: workout,
   });
 };
