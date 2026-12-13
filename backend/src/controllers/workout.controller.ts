@@ -1,5 +1,8 @@
 import type { Request, Response } from "express";
-import { createWorkout as createWorkoutService } from "../services/workout.service.js";
+import {
+  createWorkout as createWorkoutService,
+  getWorkoutsByUserId as getWorkoutsByUserIdService,
+} from "../services/workout.service.js";
 import type { CreateWorkoutBody } from "../types/workout.type.js";
 
 export const createWorkout = async (
@@ -20,5 +23,16 @@ export const createWorkout = async (
     status: "ok",
     message: "Workout created successfully!",
     data: createdWorkout,
+  });
+};
+
+export const getWorkoutsByUserId = async (_req: Request, res: Response) => {
+  const userId = res.locals.userId;
+  const workouts = await getWorkoutsByUserIdService(userId);
+
+  res.status(200).json({
+    status: "ok",
+    message: "Workouts found successfully!",
+    data: workouts,
   });
 };

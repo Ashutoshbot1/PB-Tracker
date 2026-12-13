@@ -1,4 +1,7 @@
-import { insertWorkout } from "../repositories/workout.repository.js";
+import {
+  findWorkoutsByUserId,
+  insertWorkout,
+} from "../repositories/workout.repository.js";
 import type {
   CreatedWorkout,
   InsertWorkoutData,
@@ -9,4 +12,12 @@ export const createWorkout = async (
 ): Promise<CreatedWorkout | null> => {
   const workout = await insertWorkout(workoutData);
   return workout;
+};
+
+export const getWorkoutsByUserId = async (
+  userId: number,
+): Promise<CreatedWorkout[]> => {
+  const workouts = await findWorkoutsByUserId(userId);
+
+  return workouts;
 };

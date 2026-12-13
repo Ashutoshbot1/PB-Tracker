@@ -1,5 +1,8 @@
 import { Router } from "express";
-import { createWorkout } from "../controllers/workout.controller.js";
+import {
+  createWorkout,
+  getWorkoutsByUserId,
+} from "../controllers/workout.controller.js";
 import { validateWithZod } from "../middlewares/validation.middleware.js";
 import { createWorkoutSchema } from "../schemas/workout.schema.js";
 import { requireAuth } from "../middlewares/auth.middleware.js";
@@ -12,5 +15,7 @@ router.post(
   validateWithZod(createWorkoutSchema),
   createWorkout,
 );
+
+router.get("/", requireAuth, getWorkoutsByUserId);
 
 export default router;

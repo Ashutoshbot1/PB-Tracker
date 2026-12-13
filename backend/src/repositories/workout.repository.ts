@@ -15,3 +15,17 @@ export const insertWorkout = async (
 
   return rows[0] || null;
 };
+
+export const findWorkoutsByUserId = async (
+  userId: number,
+): Promise<CreatedWorkout[]> => {
+  const { rows } = await pool.query<CreatedWorkout>(
+    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description
+     FROM workouts
+     WHERE user_id = $1
+     ORDER BY id DESC`,
+    [userId],
+  );
+
+  return rows;
+};
