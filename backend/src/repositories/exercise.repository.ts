@@ -23,7 +23,7 @@ export const insertExerciseByWorkoutId = async (
   client: PoolClient,
   exerciseData: WorkoutExerciseBody,
 ): Promise<WorkoutExercise> => {
-  const { workoutId, title } = exerciseData;
+  const { workoutId, title, videoUrls } = exerciseData;
   const { rows: positionRow } = await client.query<{ nextPosition: number }>(
     `SELECT COALESCE(MAX(position), 0) + 1 AS "nextPosition"
    FROM exercises
@@ -34,11 +34,11 @@ export const insertExerciseByWorkoutId = async (
   const position = positionRow[0].nextPosition;
 
   const { rows } = await client.query<WorkoutExercise>(
-    `INSERT INTO exercises (workout_id, position, title)
-   VALUES ($1, $2, $3)
+    `INSERT INTO exercises (workout_id, position, title, video_url)
+   VALUES ($1, $2, $3, $4)
    RETURNING id, workout_id AS "workoutId", position, title,
              video_url AS "videoUrls"`,
-    [workoutId, position, title],
+    [workoutId, position, title, videoUrls ?? null],
   );
 
   return rows[0];

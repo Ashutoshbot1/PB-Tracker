@@ -7,6 +7,7 @@ export const createExerciseWithSetsBody = z.object({
   }),
   body: z.object({
     title: z.string().trim().min(1),
+    videoUrls: z.array(z.url()).optional(),
     sets: z.array(
       z.object({
         weightKg: number().min(0).max(9_999.99),

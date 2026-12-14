@@ -1,4 +1,7 @@
-import type { ExerciseSet } from "./excercise-set.type.js";
+import type {
+  ExcerciseSetBodyWithoutExcerciseId,
+  ExerciseSet,
+} from "./excercise-set.type.js";
 
 export interface WorkoutExercise {
   id: number;
@@ -15,4 +18,11 @@ export interface WorkoutExerciseWithSets extends WorkoutExercise {
 export interface WorkoutExerciseBody {
   workoutId: number;
   title: string;
+  videoUrls?: string[];
+}
+
+export interface WorkoutExcerciseWithSetsBody {
+  title: string;
+  videoUrls?: string[];
+  sets: ExcerciseSetBodyWithoutExcerciseId[];
 }
