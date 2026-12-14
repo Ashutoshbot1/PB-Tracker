@@ -9,6 +9,7 @@ import type {
   InsertWorkoutData,
   WorkoutDetail,
 } from "../types/workout.type.js";
+import { getExerciseSetByExerciseIds } from "./excercise-set.service.js";
 
 export const createWorkout = async (
   workoutData: InsertWorkoutData,
@@ -34,5 +35,13 @@ export const getWorkoutByIdForViewer = async (
     return null;
   }
   const exercises = await findExercisesByWorkoutId(workoutId);
-  return { ...workout, exercises };
+
+  const exerciseIds: number[] = exercises.map((exercise) => exercise.id);
+  const exerciseSets = await getExerciseSetByExerciseIds(exerciseIds);
+  const exercisesWithSets = exercises.map((exercise) => {
+    const sets = exerciseSets.filter((set) => set.exerciseId === exercise.id);
+    return { ...exercise, sets };
+  });
+
+  return { ...workout, exercises: exercisesWithSets };
 };

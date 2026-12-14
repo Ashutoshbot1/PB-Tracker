@@ -11,5 +11,4 @@ CREATE TABLE exercise_sets (
 );
 
 -- Down Migration
-
 DROP TABLE exercise_sets;
