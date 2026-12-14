@@ -3,14 +3,16 @@ import { SET_EFFORT } from "../constants/exercise-effort.js";
 
 export const createExerciseWithSetsBody = z.object({
   params: z.object({
-    workoutId: z.coerce.number().int().positive(),
+    workoutId: z.coerce.number().int().positive().max(2_147_483_647),
   }),
   body: z.object({
     title: z.string().trim().min(1),
-    sets: z.object({
-      weightKg: number().positive().min(1),
-      reps: number().int().positive().min(1),
-      effort: z.enum(SET_EFFORT),
-    }),
+    sets: z.array(
+      z.object({
+        weightKg: number().min(0).max(9_999.99),
+        reps: number().int().min(1).max(2_147_483_647),
+        effort: z.enum(SET_EFFORT),
+      }),
+    ),
   }),
 });

@@ -11,3 +11,8 @@ export interface WorkoutExercise {
 export interface WorkoutExerciseWithSets extends WorkoutExercise {
   sets: ExerciseSet[];
 }
+
+export interface WorkoutExerciseBody {
+  workoutId: number;
+  title: string;
+}
