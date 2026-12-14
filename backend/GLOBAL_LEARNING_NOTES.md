@@ -453,7 +453,7 @@ The detail route runs `requireAuth`, then `validateWithZod(getWorkoutSchema)`, t
 
 `findWorkoutByIdForViewer(workoutId, viewerId)` filters by the requested workout ID and checks ownership or public visibility in the query. The viewer ID comes from the Redis-backed session. A missing row results in the same `404` for a nonexistent workout and an inaccessible private workout. Missing authentication results in `401`.
 
-**What we verified.** Live HTTP tests with Redis and temporary PostgreSQL covered invalid IDs, a signed-out request for a public workout, a private workout opened by its owner, a public workout opened by another signed-in user, and matching `404` responses for inaccessible and missing workouts. Turning sharing off also blocked the other user. The endpoint now also returns its exercises. Exercise sets are the next step.
+**What we verified.** Live HTTP tests with Redis and temporary PostgreSQL covered invalid IDs, a signed-out request for a public workout, a private workout opened by its owner, a public workout opened by another signed-in user, and matching `404` responses for inaccessible and missing workouts. Turning sharing off also blocked the other user. The detail endpoint returns exercises and their sets. Section 15 explains how those sets are attached.
 
 ### When does a shared workout use the detail endpoint?
 
@@ -464,3 +464,68 @@ The My Workouts list contains workouts the signed-in user owns. A shared link or
 The workout lookup checks access first. Once the service has a workout the viewer can read, it uses the workout ID to load exercises. The query sorts by `position` and then `id`. The response has `exercises: []` for a workout without exercises, and `videoUrls` can be `null` because the PostgreSQL array column is nullable.
 
 `WorkoutDetail extends CreatedWorkout` adds the exercise array to the existing workout fields. Returning `{ ...workout, exercises }` builds that shape. An HTTP test with Redis and temporary PostgreSQL verified the ordered array, the empty array, and `404` for an inaccessible private workout. The list endpoint still returns workout summaries.
+
+## 15. Exercise sets, weights, and create validation
+
+### How does the workout detail load sets?
+
+After reading the workout and its exercises, the service extracts the exercise IDs with `exercises.map((exercise) => exercise.id)`. One query loads the sets for all those IDs using `WHERE exercise_id = ANY($1::int[])`. `$1` is the first query parameter, `::int[]` casts it to an integer array, and `[exerciseIds]` passes the entire array as that one parameter.
+
+`ORDER BY exercise_id, position, id` sorts left to right. Exercise ID groups each exercise’s rows in the result, position orders its sets, and set ID breaks ties. Each column is ascending by default. The service matches `set.exerciseId === exercise.id` and attaches the resulting array. An exercise with no sets gets `sets: []`. `WorkoutExercise` describes the initial exercise row, and `WorkoutExerciseWithSets` describes the exercise after sets have been attached.
+
+A real HTTP check with Redis and a temporary PostgreSQL database verified correct set ownership, position order, an empty sets array, and `401` without a session.
+
+### Where does weight belong?
+
+Each set stores its own `weight_kg`, so sets within the same exercise can have different weights. The new migration adds `NUMERIC(6, 2)`, which allows six digits total, two after the decimal. PostgreSQL rounds excess fractional digits. The check constraint allows zero and rejects negative weights. Zero means no added weight, and a legacy row can have `NULL` when the weight was never recorded. Add changes in a new migration once the original has been applied.
+
+The repository selects `weight_kg::double precision AS "weightKg"` so node-postgres returns a JavaScript number, such as `22.5`, while preserving `null`. The API type is `weightKg: number | null` on `ExerciseSet`.
+
+### What does the create-exercise request do?
+
+`POST /workouts/:workoutId/exercises` takes the parent workout ID from the URL and the exercise title, optional video links, and sets from the body. The backend checks ownership using the signed-in user ID. Inside one transaction, it inserts the exercise with `RETURNING`, uses the new exercise ID to insert all the sets, and combines the returned rows for `201 Created` after commit. The exercise insert and every set insert use the same database client. If the set insert fails, the transaction rolls back the exercise insert too.
+
+The server appends the exercise at the next position within the workout. Lock the workout row before allocating that position so concurrent creates are serialized. For a new exercise, the service inserts sets in array order and the repository calculates the next position before each insert, starting at one.
+
+The form can prefill three sets at ten reps and medium effort. The client sends the final values. `z.number().int().min(1)` requires a positive whole number for reps. A missing rep count should produce a validation error so a frontend bug cannot silently save a different workout. The create schema accepts a sets array and allows zero weight. A set must provide its reps, weight, and effort.
+
+### How do TypeScript and Zod share effort values?
+
+`SET_EFFORT` lives in `src/constants/exercise-effort.ts`. It maps names such as `EASY` to values such as `"easy"`. Use `SET_EFFORT.EASY` in application logic and `z.enum(SET_EFFORT)` in Zod. The accepted values are `easy`, `medium`, `hard`, and `very_hard`. PostgreSQL has its own check constraint, so changing the allowed values also requires a migration.
+
+`as const` preserves the exact string types and makes the properties read-only to TypeScript. It does not freeze the object at runtime. The derived type looks up the value type for every key.
+
+```ts
+type EffortMap = typeof SET_EFFORT;
+type Easy = EffortMap["EASY"];            // "easy"
+type ExerciseEffort = EffortMap[keyof EffortMap];
+// "easy" | "medium" | "hard" | "very_hard"
+```
+
+`keyof EffortMap` gives the keys `"EASY" | "MEDIUM" | "HARD" | "VERY_HARD"`. Indexing the type with those keys gives their values as a union. If a specific validator allows only a subset, `z.enum(SET_EFFORT).extract(["easy", "medium"])` keeps just those two values.
+
+## 16. Creating an exercise and its sets
+
+### What does the controller get from each middleware?
+
+For `POST /workouts/42/exercises`, Express puts the original string `"42"` in `req.params.workoutId`. The route runs `requireAuth`, then the Zod validation middleware, then the controller. Authentication sets `res.locals.userId`. The validation middleware stores the parsed number `42` at `res.locals.validatedParams.workoutId` and replaces `req.body` with the parsed body. The controller passes these values to the service and sends `201 Created` after the service returns.
+
+The body contains `title`, optional `videoUrls`, and `sets`. Each set contains `weightKg`, `reps`, and `effort`. Omitted video links are stored as SQL `NULL`, while an explicit empty array stays empty. PostgreSQL generates the exercise ID. The exercise insert returns it along with the saved fields, and the service passes that ID to each set insert.
+
+### Why lock the workout before calculating the position?
+
+The service runs `SELECT id FROM workouts WHERE id = $1 AND user_id = $2 FOR UPDATE` inside the transaction. Both IDs come from server-validated inputs, and the user ID comes from the session. A missing row results in `404`, including when the workout belongs to another user. The query reads the matching workout ID and locks that workout row until the transaction ends.
+
+If two requests append exercises to workout 42, the second request waits for the first transaction’s lock. Once the first commits, the second calculates the next position from the current rows. `COALESCE(MAX(position), 0) + 1` starts at 1 for an empty workout and appends after the highest position when there are gaps. The repositories use the same approach for positions within an exercise. The service awaits each set insert so the next one can see the preceding insert.
+
+### Why do the queries use one client?
+
+`pool.connect()` borrows a particular connection. The service uses that client for `BEGIN`, the workout lock, the position lookups, the exercise and set inserts, and `COMMIT` or `ROLLBACK`. A transaction belongs to one connection. Separate `pool.query()` calls can use different connections, so they cannot reliably share one transaction. If a later set insert fails, `ROLLBACK` also undoes the earlier sets and the exercise.
+
+### What does the inner catch do, and what does release do?
+
+The outer catch handles the original failure and attempts `ROLLBACK`. The inner catch handles a rollback failure and sets `discardClient = true`. The service rethrows the original error so the initial cause is preserved.
+
+`COMMIT` saves the transaction, and `ROLLBACK` undoes it. The service releases the borrowed connection separately in `finally`. After a successful commit or rollback, `client.release(false)` makes the connection available to the pool again. If rollback fails, `client.release(true)` removes the connection from the pool. With two open connections, discarding one leaves one open. The pool can open a replacement on demand up to its configured maximum.
+
+**What we verified.** Local HTTP and PostgreSQL checks covered authenticated creation, request validation, rejection of a different owner, optional video URLs, ordered and empty sets, rollback of a partially written exercise, and distinct positions for concurrent creates.
