@@ -1,5 +1,9 @@
+import type { PoolClient } from "pg";
 import { pool } from "../config/db.js";
-import type { ExerciseSet } from "../types/excercise-set.type.js";
+import type {
+  ExcerciseSetBody,
+  ExerciseSet,
+} from "../types/excercise-set.type.js";
 
 export const findSetsByExerciseIds = async (
   exerciseIds: number[],
@@ -10,4 +14,24 @@ export const findSetsByExerciseIds = async (
   );
 
   return rows;
+};
+
+export const insertExerciseSetByExerciseId = async (
+  client: PoolClient,
+  excerciseSetData: ExcerciseSetBody,
+): Promise<ExerciseSet> => {
+  const { exerciseId, weightKg, reps, effort } = excerciseSetData;
+  const { rows: setPosition } = await client.query<{ nextPosition: number }>(
+    `SELECT COALESCE(MAX(position),0)+1 AS "nextPosition" FROM exercise_sets WHERE exercise_id = $1`,
+    [exerciseId],
+  );
+
+  const position = setPosition[0].nextPosition;
+
+  const { rows } = await client.query<ExerciseSet>(
+    `INSERT INTO exercise_sets (exercise_id, position, weight_kg, reps, effort) VALUES ($1, $2, $3, $4, $5) RETURNING id, exercise_id AS "exerciseId",  weight_kg::double precision AS "weightKg", position, reps, effort`,
+    [exerciseId, position, weightKg, reps, effort],
+  );
+
+  return rows[0];
 };

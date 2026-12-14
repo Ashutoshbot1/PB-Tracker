@@ -8,3 +8,16 @@ export interface ExerciseSet {
   reps: number;
   effort: ExerciseEffort;
 }
+
+export interface ExcerciseSetBody {
+  exerciseId: number;
+  weightKg: number;
+  reps: number;
+  effort: ExerciseEffort;
+}
+
+export interface ExcerciseSetBodyWithoutExcerciseId {
+  weightKg: number;
+  reps: number;
+  effort: ExerciseEffort;
+}
