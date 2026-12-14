@@ -1,4 +1,5 @@
-type ExerciseEffort = "easy" | "medium" | "hard" | "very_hard";
+import type { ExerciseEffort } from "../constants/exercise-effort.js";
+
 export interface ExerciseSet {
   id: number;
   exerciseId: number;
