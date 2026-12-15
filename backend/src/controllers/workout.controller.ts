@@ -4,6 +4,7 @@ import {
   getWorkoutsByUserId as getWorkoutsByUserIdService,
   getWorkoutByIdForViewer as getWorkoutByIdForViewerService,
   updateWorkoutByWorkoutId as updateWorkoutByWorkoutIdService,
+  deleteWorkoutByWorkoutId as deleteWorkoutByWorkoutIdService,
 } from "../services/workout.service.js";
 import type {
   CreatedWorkout,
@@ -75,4 +76,12 @@ export const updateWorkoutByWorkoutId = async (req: Request, res: Response) => {
     message: "Workout updated successfully!",
     data: updatedWorkout,
   });
+};
+
+export const deleteWorkoutByWorkoutId = async (req: Request, res: Response) => {
+  const userId = res.locals.userId;
+  const workoutId = res.locals.validatedParams.workoutId;
+  await deleteWorkoutByWorkoutIdService(userId, workoutId);
+
+  res.status(204).end();
 };

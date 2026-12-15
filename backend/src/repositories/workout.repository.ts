@@ -79,3 +79,15 @@ export const patchWorkoutByWorkoutId = async (
 
   return rows[0] ?? null;
 };
+
+export const deleteWorkoutByWorkoutId = async (
+  userId: number,
+  workoutId: number,
+): Promise<number | null> => {
+  const { rows } = await pool.query(
+    `DELETE FROM workouts WHERE user_id = $1 AND id = $2 RETURNING id`,
+    [userId, workoutId],
+  );
+
+  return rows?.[0]?.id ?? null;
+};

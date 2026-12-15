@@ -29,3 +29,9 @@ export const updateWorkoutSchema = z.object({
       { message: "Provide at least one field to update" },
     ),
 });
+
+export const deleteWorkoutSchema = z.object({
+  params: z.object({
+    workoutId: z.coerce.number().int().positive().max(2_147_483_647),
+  }),
+});

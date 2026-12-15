@@ -6,6 +6,7 @@ import {
   findWorkoutsByUserId,
   insertWorkout,
   patchWorkoutByWorkoutId,
+  deleteWorkoutByWorkoutId as deleteWorkoutByWorkoutIdRepository,
 } from "../repositories/workout.repository.js";
 import type {
   CreatedWorkout,
@@ -65,4 +66,20 @@ export const updateWorkoutByWorkoutId = async (
   }
 
   return updatedWorkout;
+};
+
+export const deleteWorkoutByWorkoutId = async (
+  userId: number,
+  workoutId: number,
+): Promise<number> => {
+  const deletedWorkoutId = await deleteWorkoutByWorkoutIdRepository(
+    userId,
+    workoutId,
+  );
+
+  if (!deletedWorkoutId) {
+    throw new NotFoundError("Workout not found!");
+  }
+
+  return deletedWorkoutId;
 };

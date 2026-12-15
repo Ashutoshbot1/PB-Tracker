@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   createWorkout,
+  deleteWorkoutByWorkoutId,
   getWorkoutByIdForViewer,
   getWorkoutsByUserId,
   updateWorkoutByWorkoutId,
@@ -8,6 +9,7 @@ import {
 import { validateWithZod } from "../middlewares/validation.middleware.js";
 import {
   createWorkoutSchema,
+  deleteWorkoutSchema,
   getWorkoutSchema,
   updateWorkoutSchema,
 } from "../schemas/workout.schema.js";
@@ -46,6 +48,13 @@ router.patch(
   requireAuth,
   validateWithZod(updateWorkoutSchema),
   updateWorkoutByWorkoutId,
+);
+
+router.delete(
+  "/:workoutId",
+  requireAuth,
+  validateWithZod(deleteWorkoutSchema),
+  deleteWorkoutByWorkoutId,
 );
 
 export default router;
