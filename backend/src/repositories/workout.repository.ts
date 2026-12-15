@@ -2,6 +2,7 @@ import { pool } from "../config/db.js";
 import type {
   CreatedWorkout,
   InsertWorkoutData,
+  UpdateWorkoutBody,
 } from "../types/workout.type.js";
 
 export const insertWorkout = async (
@@ -37,6 +38,29 @@ export const findWorkoutByIdForViewer = async (
   const { rows } = await pool.query<CreatedWorkout>(
     `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description FROM workouts WHERE id = $1 AND (user_id = $2 OR is_public = true)`,
     [workoutId, viewerId],
+  );
+
+  return rows[0] ?? null;
+};
+
+export const patchWorkoutByWorkoutId = async (
+  userId: number,
+  workoutId: number,
+  updatedData: UpdateWorkoutBody,
+): Promise<CreatedWorkout | null> => {
+  const { title, description, isPublic } = updatedData;
+  const { rows } = await pool.query(
+    `
+    UPDATE workouts 
+      SET title = COALESCE ($3, title),
+          description = COALESCE ($4, description),
+          is_public = COALESCE ($5, is_public),
+          updated_at = NOW()
+      WHERE id = $1 AND user_id = $2
+      RETURNING id, user_id AS "userId", is_public AS "isPublic",
+          title, description
+    `,
+    [workoutId, userId, title ?? null, description ?? null, isPublic ?? null],
   );
 
   return rows[0] ?? null;
