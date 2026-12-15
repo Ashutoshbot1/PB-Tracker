@@ -3,15 +3,18 @@ import {
   createWorkout,
   getWorkoutByIdForViewer,
   getWorkoutsByUserId,
+  updateWorkoutByWorkoutId,
 } from "../controllers/workout.controller.js";
 import { validateWithZod } from "../middlewares/validation.middleware.js";
 import {
   createWorkoutSchema,
   getWorkoutSchema,
+  updateWorkoutSchema,
 } from "../schemas/workout.schema.js";
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import { createExerciseWithSetsBody } from "../schemas/exercise.schema.js";
 import { addExcerciseWithSets } from "../controllers/exercise.controller.js";
+import { verify } from "node:crypto";
 
 const router = Router();
 
@@ -36,6 +39,13 @@ router.get(
   requireAuth,
   validateWithZod(getWorkoutSchema),
   getWorkoutByIdForViewer,
+);
+
+router.patch(
+  "/:workoutId",
+  requireAuth,
+  validateWithZod(updateWorkoutSchema),
+  updateWorkoutByWorkoutId,
 );
 
 export default router;

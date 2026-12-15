@@ -6,6 +6,12 @@ export interface CreateWorkoutBody {
   description?: string;
 }
 
+export interface UpdateWorkoutBody {
+  isPublic?: boolean;
+  title?: string;
+  description?: string;
+}
+
 export interface InsertWorkoutData extends CreateWorkoutBody {
   userId: number;
 }

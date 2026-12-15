@@ -1,12 +1,16 @@
+import { NotFoundError } from "../errors/not-found.error.js";
 import { findExercisesByWorkoutId } from "../repositories/exercise.repository.js";
 import {
   findWorkoutByIdForViewer,
+  findWorkoutByUserIdAndWorkoutId,
   findWorkoutsByUserId,
   insertWorkout,
+  patchWorkoutByWorkoutId,
 } from "../repositories/workout.repository.js";
 import type {
   CreatedWorkout,
   InsertWorkoutData,
+  UpdateWorkoutBody,
   WorkoutDetail,
 } from "../types/workout.type.js";
 import { getExerciseSetByExerciseIds } from "./excercise-set.service.js";
@@ -44,4 +48,21 @@ export const getWorkoutByIdForViewer = async (
   });
 
   return { ...workout, exercises: exercisesWithSets };
+};
+
+export const updateWorkoutByWorkoutId = async (
+  userId: number,
+  workoutId: number,
+  updatedData: UpdateWorkoutBody,
+): Promise<CreatedWorkout | null> => {
+  const updatedWorkout = await patchWorkoutByWorkoutId(
+    userId,
+    workoutId,
+    updatedData,
+  );
+  if (updatedWorkout === null) {
+    throw new NotFoundError("Workout not found");
+  }
+
+  return updatedWorkout;
 };
