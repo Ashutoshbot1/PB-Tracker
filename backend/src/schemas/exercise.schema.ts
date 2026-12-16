@@ -1,5 +1,11 @@
-import { number, z } from "zod";
+import { z } from "zod";
 import { SET_EFFORT } from "../constants/exercise-effort.js";
+
+export const exerciseSetBodySchema = z.object({
+  weightKg: z.number().min(0).max(9_999.99),
+  reps: z.number().int().min(1).max(2_147_483_647),
+  effort: z.enum(SET_EFFORT),
+});
 
 export const createExerciseWithSetsBody = z.object({
   params: z.object({
@@ -8,13 +14,7 @@ export const createExerciseWithSetsBody = z.object({
   body: z.object({
     title: z.string().trim().min(1),
     videoUrls: z.array(z.url()).optional(),
-    sets: z.array(
-      z.object({
-        weightKg: number().min(0).max(9_999.99),
-        reps: number().int().min(1).max(2_147_483_647),
-        effort: z.enum(SET_EFFORT),
-      }),
-    ),
+    sets: z.array(exerciseSetBodySchema),
   }),
 });
 

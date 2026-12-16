@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { deleteExerciseSetById } from "../controllers/exercise-set.controller.js";
+import { addExerciseSet, deleteExerciseSetById } from "../controllers/exercise-set.controller.js";
 import {
   createWorkout,
   deleteWorkoutByWorkoutId,
@@ -15,7 +15,7 @@ import {
   updateWorkoutSchema,
 } from "../schemas/workout.schema.js";
 import { requireAuth } from "../middlewares/auth.middleware.js";
-import { deleteExerciseSetSchema } from "../schemas/exercise-set.schema.js";
+import { createExerciseSetSchema, deleteExerciseSetSchema } from "../schemas/exercise-set.schema.js";
 import {
   createExerciseWithSetsBody,
   deleteExerciseSchema,
@@ -41,6 +41,13 @@ router.post(
   requireAuth,
   validateWithZod(createExerciseWithSetsBody),
   addExcerciseWithSets,
+);
+
+router.post(
+  "/:workoutId/exercises/:exerciseId/sets",
+  requireAuth,
+  validateWithZod(createExerciseSetSchema),
+  addExerciseSet,
 );
 
 router.get("/", requireAuth, getWorkoutsByUserId);
