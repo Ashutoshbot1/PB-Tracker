@@ -1,8 +1,10 @@
 import {
   addExerciseWithSetsByWorkoutId,
   getExercisesByWorkoutId as getExercisesByWorkoutIdService,
+  updateExerciseByExerciseId as updateExerciseByExerciseIdService,
 } from "../services/exercise.service.js";
 import type { Request, Response } from "express";
+import type { UpdatedExcerciseBody } from "../types/exercise.type.js";
 
 export const getExercisesByWorkoutId = async (_req: Request, res: Response) => {
   const workoutId = res.locals.validatedParams.id;
@@ -30,5 +32,25 @@ export const addExcerciseWithSets = async (req: Request, res: Response) => {
     status: "ok",
     message: "Excercise created successfully!",
     data: excercise,
+  });
+};
+
+export const updateExerciseByExerciseId = async (
+  req: Request<unknown, unknown, UpdatedExcerciseBody>,
+  res: Response,
+) => {
+  const userId = res.locals.userId;
+  const { workoutId, exerciseId } = res.locals.validatedParams;
+  const updatedExercise = await updateExerciseByExerciseIdService(
+    userId,
+    workoutId,
+    exerciseId,
+    req.body,
+  );
+
+  res.status(200).json({
+    status: "ok",
+    message: "Exercise updated successfully!",
+    data: updatedExercise,
   });
 };

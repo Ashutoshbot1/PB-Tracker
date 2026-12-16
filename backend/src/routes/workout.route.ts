@@ -14,9 +14,14 @@ import {
   updateWorkoutSchema,
 } from "../schemas/workout.schema.js";
 import { requireAuth } from "../middlewares/auth.middleware.js";
-import { createExerciseWithSetsBody } from "../schemas/exercise.schema.js";
-import { addExcerciseWithSets } from "../controllers/exercise.controller.js";
-import { verify } from "node:crypto";
+import {
+  createExerciseWithSetsBody,
+  updateExerciseSchema,
+} from "../schemas/exercise.schema.js";
+import {
+  addExcerciseWithSets,
+  updateExerciseByExerciseId,
+} from "../controllers/exercise.controller.js";
 
 const router = Router();
 
@@ -48,6 +53,13 @@ router.patch(
   requireAuth,
   validateWithZod(updateWorkoutSchema),
   updateWorkoutByWorkoutId,
+);
+
+router.patch(
+  "/:workoutId/exercises/:exerciseId",
+  requireAuth,
+  validateWithZod(updateExerciseSchema),
+  updateExerciseByExerciseId,
 );
 
 router.delete(
