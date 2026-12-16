@@ -26,3 +26,8 @@ export interface WorkoutExcerciseWithSetsBody {
   videoUrls?: string[];
   sets: ExcerciseSetBodyWithoutExcerciseId[];
 }
+
+export interface UpdatedExcerciseBody {
+  title?: string;
+  videoUrls?: string[];
+}
