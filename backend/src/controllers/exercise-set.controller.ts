@@ -2,8 +2,12 @@ import type { Request, Response } from "express";
 import {
   addExerciseSet as addExerciseSetService,
   deleteExerciseSetById as deleteExerciseSetByIdService,
+  updateExerciseSetById as updateExerciseSetByIdService,
 } from "../services/excercise-set.service.js";
-import type { ExcerciseSetBodyWithoutExcerciseId } from "../types/excercise-set.type.js";
+import type {
+  ExcerciseSetBodyWithoutExcerciseId,
+  UpdateExerciseSetBody,
+} from "../types/excercise-set.type.js";
 
 export const deleteExerciseSetById = async (_req: Request, res: Response) => {
   const userId = res.locals.userId;
@@ -24,6 +28,27 @@ export const addExerciseSet = async (
   res.status(201).json({
     status: "ok",
     message: "Exercise set added successfully!",
+    data: set,
+  });
+};
+
+export const updateExerciseSetById = async (
+  req: Request<unknown, unknown, UpdateExerciseSetBody>,
+  res: Response,
+) => {
+  const userId = res.locals.userId;
+  const { workoutId, exerciseId, setId } = res.locals.validatedParams;
+  const set = await updateExerciseSetByIdService(
+    userId,
+    workoutId,
+    exerciseId,
+    setId,
+    req.body,
+  );
+
+  res.status(200).json({
+    status: "ok",
+    message: "Exercise set updated successfully!",
     data: set,
   });
 };

@@ -4,8 +4,13 @@ import {
   deleteExerciseSetById as deleteExerciseSetByIdRepository,
   findSetsByExerciseIds,
   insertExerciseSetByExerciseId,
+  patchExerciseSetById,
 } from "../repositories/excercise-set.repository.js";
-import type { ExcerciseSetBodyWithoutExcerciseId, ExerciseSet } from "../types/excercise-set.type.js";
+import type {
+  ExcerciseSetBodyWithoutExcerciseId,
+  ExerciseSet,
+  UpdateExerciseSetBody,
+} from "../types/excercise-set.type.js";
 
 export const getExerciseSetByExerciseIds = async (
   exerciseIds: number[],
@@ -72,4 +77,20 @@ export const addExerciseSet = async (
   } finally {
     client.release(discardClient);
   }
+};
+
+export const updateExerciseSetById = async (
+  userId: number,
+  workoutId: number,
+  exerciseId: number,
+  setId: number,
+  changes: UpdateExerciseSetBody,
+): Promise<ExerciseSet> => {
+  const set = await patchExerciseSetById(userId, workoutId, exerciseId, setId, changes);
+
+  if (set === null) {
+    throw new NotFoundError("Exercise set not found");
+  }
+
+  return set;
 };

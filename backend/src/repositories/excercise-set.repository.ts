@@ -3,6 +3,7 @@ import { pool } from "../config/db.js";
 import type {
   ExcerciseSetBody,
   ExerciseSet,
+  UpdateExerciseSetBody,
 } from "../types/excercise-set.type.js";
 
 export const findSetsByExerciseIds = async (
@@ -60,4 +61,30 @@ export const deleteExerciseSetById = async (
   );
 
   return rowCount === 1;
+};
+
+export const patchExerciseSetById = async (
+  userId: number,
+  workoutId: number,
+  exerciseId: number,
+  setId: number,
+  { weightKg, reps, effort }: UpdateExerciseSetBody,
+): Promise<ExerciseSet | null> => {
+  const { rows } = await pool.query<ExerciseSet>(
+    `UPDATE exercise_sets AS s
+     SET weight_kg = COALESCE($5, s.weight_kg),
+         reps = COALESCE($6, s.reps),
+         effort = COALESCE($7, s.effort),
+         updated_at = NOW()
+     FROM exercises AS e
+     JOIN workouts AS w ON w.id = e.workout_id
+     WHERE w.user_id = $1 AND w.id = $2 AND e.id = $3
+       AND s.id = $4 AND s.exercise_id = e.id
+     RETURNING s.id, s.exercise_id AS "exerciseId",
+               s.weight_kg::double precision AS "weightKg",
+               s.position, s.reps, s.effort`,
+    [userId, workoutId, exerciseId, setId, weightKg ?? null, reps ?? null, effort ?? null],
+  );
+
+  return rows[0] ?? null;
 };

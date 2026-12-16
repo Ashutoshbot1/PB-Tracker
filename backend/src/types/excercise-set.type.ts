@@ -21,3 +21,5 @@ export interface ExcerciseSetBodyWithoutExcerciseId {
   reps: number;
   effort: ExerciseEffort;
 }
+
+export type UpdateExerciseSetBody = Partial<ExcerciseSetBodyWithoutExcerciseId>;
