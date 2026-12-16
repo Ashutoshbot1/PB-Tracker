@@ -1,5 +1,6 @@
 import {
   addExerciseWithSetsByWorkoutId,
+  deleteExerciseByExerciseId as deleteExerciseByExerciseIdService,
   getExercisesByWorkoutId as getExercisesByWorkoutIdService,
   updateExerciseByExerciseId as updateExerciseByExerciseIdService,
 } from "../services/exercise.service.js";
@@ -53,4 +54,12 @@ export const updateExerciseByExerciseId = async (
     message: "Exercise updated successfully!",
     data: updatedExercise,
   });
+};
+
+export const deleteExerciseByExerciseId = async (_req: Request, res: Response) => {
+  const userId = res.locals.userId;
+  const { workoutId, exerciseId } = res.locals.validatedParams;
+  await deleteExerciseByExerciseIdService(userId, workoutId, exerciseId);
+
+  res.status(204).end();
 };

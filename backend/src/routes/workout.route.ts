@@ -16,10 +16,12 @@ import {
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import {
   createExerciseWithSetsBody,
+  deleteExerciseSchema,
   updateExerciseSchema,
 } from "../schemas/exercise.schema.js";
 import {
   addExcerciseWithSets,
+  deleteExerciseByExerciseId,
   updateExerciseByExerciseId,
 } from "../controllers/exercise.controller.js";
 
@@ -67,6 +69,13 @@ router.delete(
   requireAuth,
   validateWithZod(deleteWorkoutSchema),
   deleteWorkoutByWorkoutId,
+);
+
+router.delete(
+  "/:workoutId/exercises/:exerciseId",
+  requireAuth,
+  validateWithZod(deleteExerciseSchema),
+  deleteExerciseByExerciseId,
 );
 
 export default router;

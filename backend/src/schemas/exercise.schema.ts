@@ -18,11 +18,13 @@ export const createExerciseWithSetsBody = z.object({
   }),
 });
 
+const exerciseParamsSchema = z.object({
+  workoutId: z.coerce.number().int().positive().max(2_147_483_647),
+  exerciseId: z.coerce.number().int().positive().max(2_147_483_647),
+});
+
 export const updateExerciseSchema = z.object({
-  params: z.object({
-    workoutId: z.coerce.number().int().positive().max(2_147_483_647),
-    exerciseId: z.coerce.number().int().positive().max(2_147_483_647),
-  }),
+  params: exerciseParamsSchema,
   body: z
     .object({
       title: z.string().trim().min(1).optional(),
@@ -32,4 +34,8 @@ export const updateExerciseSchema = z.object({
       (body) => Object.values(body).some((value) => value !== undefined),
       { message: "Provide at least one field to update" },
     ),
+});
+
+export const deleteExerciseSchema = z.object({
+  params: exerciseParamsSchema,
 });

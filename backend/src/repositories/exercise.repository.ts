@@ -90,3 +90,23 @@ export const patchExerciseWithExerciseId = async (
 
   return rows[0] ?? null;
 };
+
+export const deleteExerciseByExerciseId = async (
+  userId: number,
+  workoutId: number,
+  exerciseId: number,
+): Promise<boolean> => {
+  const { rowCount } = await pool.query(
+    `DELETE FROM exercises AS e
+     WHERE e.workout_id = $2
+       AND e.id = $3
+       AND EXISTS (
+         SELECT 1
+         FROM workouts AS w
+         WHERE w.id = e.workout_id AND w.user_id = $1
+       )`,
+    [userId, workoutId, exerciseId],
+  );
+
+  return rowCount === 1;
+};

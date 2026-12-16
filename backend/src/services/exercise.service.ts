@@ -2,6 +2,7 @@ import { pool } from "../config/db.js";
 import { NotFoundError } from "../errors/not-found.error.js";
 import { insertExerciseSetByExerciseId } from "../repositories/excercise-set.repository.js";
 import {
+  deleteExerciseByExerciseId as deleteExerciseByExerciseIdRepository,
   findExercisesByWorkoutId,
   insertExerciseByWorkoutId,
   patchExerciseWithExerciseId,
@@ -89,4 +90,20 @@ export const updateExerciseByExerciseId = async (
   }
 
   return updatedExercise;
+};
+
+export const deleteExerciseByExerciseId = async (
+  userId: number,
+  workoutId: number,
+  exerciseId: number,
+): Promise<void> => {
+  const deleted = await deleteExerciseByExerciseIdRepository(
+    userId,
+    workoutId,
+    exerciseId,
+  );
+
+  if (!deleted) {
+    throw new NotFoundError("Exercise not found");
+  }
 };
