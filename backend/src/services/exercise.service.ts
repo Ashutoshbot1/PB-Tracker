@@ -4,9 +4,11 @@ import { insertExerciseSetByExerciseId } from "../repositories/excercise-set.rep
 import {
   findExercisesByWorkoutId,
   insertExerciseByWorkoutId,
+  patchExerciseWithExerciseId,
 } from "../repositories/exercise.repository.js";
 import type { ExerciseSet } from "../types/excercise-set.type.js";
 import type {
+  UpdatedExcerciseBody,
   WorkoutExcerciseWithSetsBody,
   WorkoutExercise,
   WorkoutExerciseWithSets,
@@ -67,4 +69,24 @@ export const addExerciseWithSetsByWorkoutId = async (
   } finally {
     client.release(discardClient);
   }
+};
+
+export const updateExerciseByExerciseId = async (
+  userId: number,
+  workoutId: number,
+  exerciseId: number,
+  exerciseData: UpdatedExcerciseBody,
+): Promise<WorkoutExerciseWithSets> => {
+  const updatedExercise = await patchExerciseWithExerciseId(
+    userId,
+    workoutId,
+    exerciseId,
+    exerciseData,
+  );
+
+  if (updatedExercise === null) {
+    throw new NotFoundError("Exercise not found");
+  }
+
+  return updatedExercise;
 };
