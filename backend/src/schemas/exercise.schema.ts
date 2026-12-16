@@ -18,7 +18,7 @@ export const createExerciseWithSetsBody = z.object({
   }),
 });
 
-const exerciseParamsSchema = z.object({
+export const exerciseParamsSchema = z.object({
   workoutId: z.coerce.number().int().positive().max(2_147_483_647),
   exerciseId: z.coerce.number().int().positive().max(2_147_483_647),
 });

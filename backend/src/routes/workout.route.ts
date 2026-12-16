@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { deleteExerciseSetById } from "../controllers/exercise-set.controller.js";
 import {
   createWorkout,
   deleteWorkoutByWorkoutId,
@@ -14,6 +15,7 @@ import {
   updateWorkoutSchema,
 } from "../schemas/workout.schema.js";
 import { requireAuth } from "../middlewares/auth.middleware.js";
+import { deleteExerciseSetSchema } from "../schemas/exercise-set.schema.js";
 import {
   createExerciseWithSetsBody,
   deleteExerciseSchema,
@@ -76,6 +78,13 @@ router.delete(
   requireAuth,
   validateWithZod(deleteExerciseSchema),
   deleteExerciseByExerciseId,
+);
+
+router.delete(
+  "/:workoutId/exercises/:exerciseId/sets/:setId",
+  requireAuth,
+  validateWithZod(deleteExerciseSetSchema),
+  deleteExerciseSetById,
 );
 
 export default router;

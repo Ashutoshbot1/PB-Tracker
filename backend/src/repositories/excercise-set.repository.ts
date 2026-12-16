@@ -40,3 +40,24 @@ export const insertExerciseSetByExerciseId = async (
 
   return rows[0];
 };
+
+export const deleteExerciseSetById = async (
+  userId: number,
+  workoutId: number,
+  exerciseId: number,
+  setId: number,
+): Promise<boolean> => {
+  const { rowCount } = await pool.query(
+    `DELETE FROM exercise_sets AS s
+     USING exercises AS e, workouts AS w
+     WHERE s.id = $4
+       AND s.exercise_id = e.id
+       AND e.id = $3
+       AND e.workout_id = w.id
+       AND w.id = $2
+       AND w.user_id = $1`,
+    [userId, workoutId, exerciseId, setId],
+  );
+
+  return rowCount === 1;
+};
