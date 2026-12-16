@@ -2,6 +2,7 @@ import {
   addExerciseWithSetsByWorkoutId,
   deleteExerciseByExerciseId as deleteExerciseByExerciseIdService,
   getExercisesByWorkoutId as getExercisesByWorkoutIdService,
+  reorderWorkoutExercises as reorderWorkoutExercisesService,
   updateExerciseByExerciseId as updateExerciseByExerciseIdService,
 } from "../services/exercise.service.js";
 import type { Request, Response } from "express";
@@ -60,6 +61,17 @@ export const deleteExerciseByExerciseId = async (_req: Request, res: Response) =
   const userId = res.locals.userId;
   const { workoutId, exerciseId } = res.locals.validatedParams;
   await deleteExerciseByExerciseIdService(userId, workoutId, exerciseId);
+
+  res.status(204).end();
+};
+
+export const reorderWorkoutExercises = async (
+  req: Request<unknown, unknown, { exerciseIds: number[] }>,
+  res: Response,
+) => {
+  const userId = res.locals.userId;
+  const { workoutId } = res.locals.validatedParams;
+  await reorderWorkoutExercisesService(userId, workoutId, req.body.exerciseIds);
 
   res.status(204).end();
 };

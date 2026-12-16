@@ -39,3 +39,14 @@ export const updateExerciseSchema = z.object({
 export const deleteExerciseSchema = z.object({
   params: exerciseParamsSchema,
 });
+
+export const reorderExercisesSchema = z.object({
+  params: exerciseParamsSchema.pick({ workoutId: true }),
+  body: z.object({
+    exerciseIds: z
+      .array(z.number().int().positive().max(2_147_483_647))
+      .refine((ids) => new Set(ids).size === ids.length, {
+        message: "Exercise IDs must be unique",
+      }),
+  }),
+});

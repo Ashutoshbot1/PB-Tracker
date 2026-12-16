@@ -110,3 +110,34 @@ export const deleteExerciseByExerciseId = async (
 
   return rowCount === 1;
 };
+
+export const lockExerciseIdsByWorkoutId = async (
+  client: PoolClient,
+  workoutId: number,
+): Promise<number[]> => {
+  const { rows } = await client.query<{ id: number }>(
+    `SELECT id FROM exercises
+     WHERE workout_id = $1
+     ORDER BY id
+     FOR UPDATE`,
+    [workoutId],
+  );
+
+  return rows.map(({ id }) => id);
+};
+
+export const updateExercisePositions = async (
+  client: PoolClient,
+  workoutId: number,
+  exerciseIds: number[],
+): Promise<void> => {
+  await client.query(
+    `UPDATE exercises AS e
+     SET position = ordered.position::int,
+         updated_at = NOW()
+     FROM unnest($2::int[]) WITH ORDINALITY AS ordered(id, position)
+     WHERE e.workout_id = $1 AND e.id = ordered.id
+       AND e.position IS DISTINCT FROM ordered.position`,
+    [workoutId, exerciseIds],
+  );
+};

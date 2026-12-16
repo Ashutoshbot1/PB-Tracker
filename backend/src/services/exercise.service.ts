@@ -1,11 +1,14 @@
 import { pool } from "../config/db.js";
+import { BadRequestError } from "../errors/bad-request.error.js";
 import { NotFoundError } from "../errors/not-found.error.js";
 import { insertExerciseSetByExerciseId } from "../repositories/excercise-set.repository.js";
 import {
   deleteExerciseByExerciseId as deleteExerciseByExerciseIdRepository,
   findExercisesByWorkoutId,
   insertExerciseByWorkoutId,
+  lockExerciseIdsByWorkoutId,
   patchExerciseWithExerciseId,
+  updateExercisePositions,
 } from "../repositories/exercise.repository.js";
 import type { ExerciseSet } from "../types/excercise-set.type.js";
 import type {
@@ -105,5 +108,49 @@ export const deleteExerciseByExerciseId = async (
 
   if (!deleted) {
     throw new NotFoundError("Exercise not found");
+  }
+};
+
+export const reorderWorkoutExercises = async (
+  userId: number,
+  workoutId: number,
+  exerciseIds: number[],
+): Promise<void> => {
+  const client = await pool.connect();
+  let discardClient = false;
+
+  try {
+    await client.query("BEGIN");
+    const { rows } = await client.query(
+      `SELECT id FROM workouts
+       WHERE id = $1 AND user_id = $2
+       FOR UPDATE`,
+      [workoutId, userId],
+    );
+
+    if (rows.length === 0) {
+      throw new NotFoundError("Workout not found");
+    }
+
+    const currentIds = await lockExerciseIdsByWorkoutId(client, workoutId);
+    const requestedIds = new Set(exerciseIds);
+    if (
+      exerciseIds.length !== currentIds.length ||
+      currentIds.some((id) => !requestedIds.has(id))
+    ) {
+      throw new BadRequestError("Provide each exercise in this workout exactly once");
+    }
+
+    await updateExercisePositions(client, workoutId, exerciseIds);
+    await client.query("COMMIT");
+  } catch (error) {
+    try {
+      await client.query("ROLLBACK");
+    } catch {
+      discardClient = true;
+    }
+    throw error;
+  } finally {
+    client.release(discardClient);
   }
 };

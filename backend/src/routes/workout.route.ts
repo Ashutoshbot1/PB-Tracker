@@ -27,11 +27,13 @@ import {
 import {
   createExerciseWithSetsBody,
   deleteExerciseSchema,
+  reorderExercisesSchema,
   updateExerciseSchema,
 } from "../schemas/exercise.schema.js";
 import {
   addExcerciseWithSets,
   deleteExerciseByExerciseId,
+  reorderWorkoutExercises,
   updateExerciseByExerciseId,
 } from "../controllers/exercise.controller.js";
 
@@ -72,6 +74,13 @@ router.patch(
   requireAuth,
   validateWithZod(updateWorkoutSchema),
   updateWorkoutByWorkoutId,
+);
+
+router.patch(
+  "/:workoutId/exercises/order",
+  requireAuth,
+  validateWithZod(reorderExercisesSchema),
+  reorderWorkoutExercises,
 );
 
 router.patch(
