@@ -22,6 +22,7 @@ export interface CreatedWorkout {
   isPublic: boolean;
   title: string;
   description: string | null;
+  createdAt: Date;
 }
 
 export interface WorkoutDetail extends CreatedWorkout {

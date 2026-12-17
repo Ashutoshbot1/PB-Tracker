@@ -10,7 +10,7 @@ export const insertWorkout = async (
 ): Promise<CreatedWorkout | null> => {
   const { userId, title, description, isPublic } = workoutData;
   const { rows } = await pool.query<CreatedWorkout>(
-    `INSERT INTO workouts(user_id, is_public, title, description) VALUES ($1, $2,$3,$4) RETURNING id, user_id AS "userId", is_public AS "isPublic", title, description`,
+    `INSERT INTO workouts(user_id, is_public, title, description) VALUES ($1, $2,$3,$4) RETURNING id, user_id AS "userId", is_public AS "isPublic", title, description, created_at AS "createdAt"`,
     [userId, isPublic, title, description],
   );
 
@@ -21,7 +21,7 @@ export const findWorkoutsByUserId = async (
   userId: number,
 ): Promise<CreatedWorkout[]> => {
   const { rows } = await pool.query<CreatedWorkout>(
-    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description
+    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description, created_at AS "createdAt"
      FROM workouts
      WHERE user_id = $1
      ORDER BY id DESC`,
@@ -37,7 +37,7 @@ export const findWorkoutByUserIdAndWorkoutId = async (
 ): Promise<CreatedWorkout | null> => {
   const { rows } = await pool.query(
     `
-      SELECT id, user_id AS "userId", is_public AS "isPublic", title, description 
+      SELECT id, user_id AS "userId", is_public AS "isPublic", title, description, created_at AS "createdAt" 
       FROM workouts WHERE user_id = $1 AND id = $2
     `,
     [userId, workoutId],
@@ -50,7 +50,7 @@ export const findWorkoutByIdForViewer = async (
   viewerId: number,
 ): Promise<CreatedWorkout | null> => {
   const { rows } = await pool.query<CreatedWorkout>(
-    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description FROM workouts WHERE id = $1 AND (user_id = $2 OR is_public = true)`,
+    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description, created_at AS "createdAt" FROM workouts WHERE id = $1 AND (user_id = $2 OR is_public = true)`,
     [workoutId, viewerId],
   );
 
@@ -72,7 +72,7 @@ export const patchWorkoutByWorkoutId = async (
           updated_at = NOW()
       WHERE id = $1 AND user_id = $2
       RETURNING id, user_id AS "userId", is_public AS "isPublic",
-          title, description
+          title, description, created_at AS "createdAt"
     `,
     [workoutId, userId, title ?? null, description ?? null, isPublic ?? null],
   );
