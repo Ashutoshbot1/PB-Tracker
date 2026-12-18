@@ -17,13 +17,14 @@ export const createWorkout = async (
   res: Response,
 ) => {
   const userId = res.locals.userId;
-  const { isPublic, title, description } = req.body;
+  const { isPublic, title, description, day } = req.body;
 
   const createdWorkout = await createWorkoutService({
     userId,
     isPublic,
     title,
     description,
+    day,
   });
 
   res.status(201).json({

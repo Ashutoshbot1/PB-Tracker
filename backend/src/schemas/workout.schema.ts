@@ -1,10 +1,14 @@
 import { z } from "zod";
+import { WEEKDAYS } from "../types/workout.type.js";
+
+const weekdaySchema = z.enum(WEEKDAYS).nullable();
 
 export const createWorkoutSchema = z.object({
   body: z.object({
     isPublic: z.boolean().default(false),
     title: z.string().trim().min(1),
     description: z.string().optional(),
+    day: weekdaySchema.optional(),
   }),
 });
 
@@ -23,6 +27,7 @@ export const updateWorkoutSchema = z.object({
       title: z.string().trim().min(1).optional(),
       description: z.string().trim().min(1).optional(),
       isPublic: z.boolean().optional(),
+      day: weekdaySchema.optional(),
     })
     .refine(
       (body) => Object.values(body).some((value) => value !== undefined),
