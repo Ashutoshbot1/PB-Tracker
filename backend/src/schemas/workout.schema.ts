@@ -5,7 +5,7 @@ const weekdaySchema = z.enum(WEEKDAYS).nullable();
 
 export const createWorkoutSchema = z.object({
   body: z.object({
-    isPublic: z.boolean().default(false),
+    isPublic: z.boolean().default(true),
     title: z.string().trim().min(1),
     description: z.string().optional(),
     day: weekdaySchema.optional(),
