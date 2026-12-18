@@ -4,6 +4,11 @@ import {
   resolveGoogleUserId,
 } from "../services/google-auth.service.js";
 import { createSession, deleteSession } from "../services/session.service.js";
+import {
+  findUserProfileById,
+  findUserStatsById,
+} from "../repositories/user.respository.js";
+import { UnauthorizedError } from "../errors/unauthorized.error.js";
 
 export const googleAuthVerifiction = async (req: Request, res: Response) => {
   const { idToken } = req.body;
@@ -20,11 +25,17 @@ export const googleAuthVerifiction = async (req: Request, res: Response) => {
 };
 
 export const getCurrentUser = async (_req: Request, res: Response) => {
-  const userId = res.locals.userId;
+  const profile = await findUserProfileById(Number(res.locals.userId));
+  // A session for a user that no longer exists is not a valid sign-in.
+  if (!profile) throw new UnauthorizedError();
 
-  res.status(200).json({
-    userId,
-  });
+  res.status(200).json(profile);
+};
+
+export const getCurrentUserStats = async (_req: Request, res: Response) => {
+  const stats = await findUserStatsById(Number(res.locals.userId));
+
+  res.status(200).json(stats);
 };
 
 export const logout = async (req: Request, res: Response) => {

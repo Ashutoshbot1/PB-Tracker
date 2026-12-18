@@ -1,6 +1,7 @@
 import Router from "express";
 import {
   getCurrentUser,
+  getCurrentUserStats,
   googleAuthVerifiction,
   logout,
 } from "../controllers/auth.controller.js";
@@ -17,6 +18,7 @@ router.post(
 );
 
 router.get("/me", requireAuth, getCurrentUser);
+router.get("/me/stats", requireAuth, getCurrentUserStats);
 
 router.post("/logout", logout);
 export default router;
