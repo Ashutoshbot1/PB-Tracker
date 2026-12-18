@@ -76,7 +76,15 @@ export const patchWorkoutByWorkoutId = async (
       RETURNING id, user_id AS "userId", is_public AS "isPublic",
           title, description, day, created_at AS "createdAt"
     `,
-    [workoutId, userId, title ?? null, description ?? null, isPublic ?? null],
+    [
+      workoutId,
+      userId,
+      title ?? null,
+      description ?? null,
+      isPublic ?? null,
+      day !== undefined,
+      day ?? null,
+    ],
   );
 
   return rows[0] ?? null;
