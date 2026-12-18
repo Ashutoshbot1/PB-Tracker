@@ -23,3 +23,14 @@ export interface UserStats {
   /** Sum of weight × reps over every set that has a weight. */
   volumeKg: number;
 }
+
+/** What other signed-in users can see about a lifter. Never includes email. */
+export interface PublicUser {
+  id: number;
+  name: string | null;
+  profilePicture: string | null;
+  workouts: number;
+  createdAt: Date;
+  /** sha256 of the lowercased email, only in the /users list. */
+  emailHash?: string | null;
+}

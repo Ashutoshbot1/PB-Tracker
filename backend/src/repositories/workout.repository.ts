@@ -93,3 +93,18 @@ export const deleteWorkoutByWorkoutId = async (
 
   return rows?.[0]?.id ?? null;
 };
+
+/** A user's shared workouts, newest first, as anyone signed in may see them. */
+export const findPublicWorkoutsByUserId = async (
+  userId: number,
+): Promise<CreatedWorkout[]> => {
+  const { rows } = await pool.query<CreatedWorkout>(
+    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description, day, created_at AS "createdAt"
+     FROM workouts
+     WHERE user_id = $1 AND is_public = true
+     ORDER BY id DESC`,
+    [userId],
+  );
+
+  return rows;
+};

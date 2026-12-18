@@ -1,6 +1,7 @@
 import { pool } from "../config/db.js";
 import type {
   GoogleSignupUserBody,
+  PublicUser,
   UserProfile,
   UserStats,
 } from "../types/auth.type.js";
@@ -58,4 +59,37 @@ export const findUserStatsById = async (userId: number): Promise<UserStats> => {
   );
 
   return rows[0];
+};
+
+/** Every lifter, most active first. Capped until search and paging exist. */
+export const findPublicUsers = async (limit = 200): Promise<PublicUser[]> => {
+  const { rows } = await pool.query<PublicUser>(
+    // emailHash lets the app match someone who types a full email address
+    // without ever sending anyone's email to other users.
+    `SELECT u.id, u.name, u.profile_picture AS "profilePicture", u.created_at AS "createdAt",
+            count(w.id)::int AS "workouts",
+            CASE WHEN u.email IS NULL THEN NULL
+                 ELSE encode(sha256(convert_to(lower(trim(u.email)), 'UTF8')), 'hex') END AS "emailHash"
+     FROM users u
+     LEFT JOIN workouts w ON w.user_id = u.id
+     GROUP BY u.id
+     ORDER BY count(w.id) DESC, u.id
+     LIMIT $1`,
+    [limit],
+  );
+
+  return rows;
+};
+
+export const findPublicUserById = async (
+  userId: number,
+): Promise<PublicUser | null> => {
+  const { rows } = await pool.query<PublicUser>(
+    `SELECT u.id, u.name, u.profile_picture AS "profilePicture", u.created_at AS "createdAt",
+            (SELECT count(*) FROM workouts w WHERE w.user_id = u.id)::int AS "workouts"
+     FROM users u WHERE u.id = $1`,
+    [userId],
+  );
+
+  return rows[0] ?? null;
 };
