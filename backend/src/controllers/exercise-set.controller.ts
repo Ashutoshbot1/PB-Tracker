@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import {
   addExerciseSet as addExerciseSetService,
   deleteExerciseSetById as deleteExerciseSetByIdService,
+  reorderExerciseSets as reorderExerciseSetsService,
   updateExerciseSetById as updateExerciseSetByIdService,
 } from "../services/excercise-set.service.js";
 import type {
@@ -51,4 +52,15 @@ export const updateExerciseSetById = async (
     message: "Exercise set updated successfully!",
     data: set,
   });
+};
+
+export const reorderExerciseSets = async (
+  req: Request<unknown, unknown, { setIds: number[] }>,
+  res: Response,
+) => {
+  const userId = res.locals.userId;
+  const { workoutId, exerciseId } = res.locals.validatedParams;
+  await reorderExerciseSetsService(userId, workoutId, exerciseId, req.body.setIds);
+
+  res.status(204).end();
 };

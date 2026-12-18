@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   addExerciseSet,
   deleteExerciseSetById,
+  reorderExerciseSets,
   updateExerciseSetById,
 } from "../controllers/exercise-set.controller.js";
 import {
@@ -22,6 +23,7 @@ import { requireAuth } from "../middlewares/auth.middleware.js";
 import {
   createExerciseSetSchema,
   deleteExerciseSetSchema,
+  reorderExerciseSetsSchema,
   updateExerciseSetSchema,
 } from "../schemas/exercise-set.schema.js";
 import {
@@ -88,6 +90,13 @@ router.patch(
   requireAuth,
   validateWithZod(updateExerciseSchema),
   updateExerciseByExerciseId,
+);
+
+router.patch(
+  "/:workoutId/exercises/:exerciseId/sets/order",
+  requireAuth,
+  validateWithZod(reorderExerciseSetsSchema),
+  reorderExerciseSets,
 );
 
 router.patch(

@@ -14,6 +14,17 @@ export const createExerciseSetSchema = z.object({
   body: exerciseSetBodySchema,
 });
 
+export const reorderExerciseSetsSchema = z.object({
+  params: exerciseParamsSchema,
+  body: z.object({
+    setIds: z
+      .array(z.number().int().positive().max(2_147_483_647))
+      .refine((ids) => new Set(ids).size === ids.length, {
+        message: "Set IDs must be unique",
+      }),
+  }),
+});
+
 export const updateExerciseSetSchema = z.object({
   params: exerciseSetParamsSchema,
   body: exerciseSetBodySchema

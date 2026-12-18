@@ -88,3 +88,34 @@ export const patchExerciseSetById = async (
 
   return rows[0] ?? null;
 };
+
+export const lockSetIdsByExerciseId = async (
+  client: PoolClient,
+  exerciseId: number,
+): Promise<number[]> => {
+  const { rows } = await client.query<{ id: number }>(
+    `SELECT id FROM exercise_sets
+     WHERE exercise_id = $1
+     ORDER BY id
+     FOR UPDATE`,
+    [exerciseId],
+  );
+
+  return rows.map(({ id }) => id);
+};
+
+export const updateSetPositions = async (
+  client: PoolClient,
+  exerciseId: number,
+  setIds: number[],
+): Promise<void> => {
+  await client.query(
+    `UPDATE exercise_sets AS s
+     SET position = ordered.position::int,
+         updated_at = NOW()
+     FROM unnest($2::int[]) WITH ORDINALITY AS ordered(id, position)
+     WHERE s.exercise_id = $1 AND s.id = ordered.id
+       AND s.position IS DISTINCT FROM ordered.position`,
+    [exerciseId, setIds],
+  );
+};
