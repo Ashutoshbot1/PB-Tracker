@@ -4,6 +4,7 @@ import { Brand } from "@/components/ui/brand";
 import { GoogleSignIn } from "@/components/auth/google-sign-in";
 import { XIcon } from "@/components/ui/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { WakeApi } from "@/components/ui/wake-api";
 import { getCurrentUserId, safeNextPath } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
   return (
     <>
+      <WakeApi />
       <header className="topbar">
         <div className="wrap topbar-inner">
           <Brand />
