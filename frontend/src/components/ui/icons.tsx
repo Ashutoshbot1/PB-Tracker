@@ -165,6 +165,13 @@ export const UserIcon = (p: IconProps) => (
   </svg>
 );
 
+export const SettingsIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M10.3 4.3a1.7 1.7 0 0 1 3.4 0 1.7 1.7 0 0 0 2.6 1.1 1.7 1.7 0 0 1 2.4 2.4 1.7 1.7 0 0 0 1 2.5 1.7 1.7 0 0 1 0 3.4 1.7 1.7 0 0 0-1 2.6 1.7 1.7 0 0 1-2.4 2.4 1.7 1.7 0 0 0-2.6 1 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-2.5-1 1.7 1.7 0 0 1-2.4-2.4 1.7 1.7 0 0 0-1.1-2.6 1.7 1.7 0 0 1 0-3.4 1.7 1.7 0 0 0 1.1-2.5 1.7 1.7 0 0 1 2.4-2.4 1.7 1.7 0 0 0 2.5-1.1Z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+
 export const BrandMark = (p: IconProps) => (
   <svg viewBox="0 0 64 64" aria-hidden focusable={false} {...p}>
     <g fill="var(--accent)">

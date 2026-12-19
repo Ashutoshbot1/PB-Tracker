@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
-import { DumbbellIcon, HomeIcon } from "@/components/ui/icons";
+import { DumbbellIcon, HomeIcon, SettingsIcon } from "@/components/ui/icons";
 
 /**
  * Main menu for signed-in pages: a slim icon rail on the left on desktop
  * (names show on hover or keyboard focus), a tab bar at the bottom on phones.
+ * Profile is the user's photo in the tab bar; on the rail it is a settings
+ * icon at the bottom, since the photo sits in the top bar there.
  */
 export function AppNav({ profilePicture }: { profilePicture?: string | null }) {
   const pathname = usePathname();
@@ -30,7 +32,14 @@ export function AppNav({ profilePicture }: { profilePicture?: string | null }) {
       href: "/account",
       label: "Profile",
       hint: "Your profile, totals and sign out",
-      icon: <Avatar src={profilePicture} size={26} />,
+      icon: (
+        <>
+          <span className="app-nav-avatar">
+            <Avatar src={profilePicture} size={26} />
+          </span>
+          <SettingsIcon className="app-nav-settings" />
+        </>
+      ),
       active: pathname.startsWith("/account"),
     },
   ];
@@ -39,7 +48,7 @@ export function AppNav({ profilePicture }: { profilePicture?: string | null }) {
     <nav className="app-nav" aria-label="Main">
       <ul>
         {items.map((item) => (
-          <li key={item.href}>
+          <li key={item.href} className={item.href === "/account" ? "app-nav-profile" : undefined}>
             <Link href={item.href} className="app-nav-link" aria-current={item.active ? "page" : undefined}>
               <span className="app-nav-icon">{item.icon}</span>
               <span className="app-nav-label">{item.label}</span>
