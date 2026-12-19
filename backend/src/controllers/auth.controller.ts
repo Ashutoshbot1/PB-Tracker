@@ -3,7 +3,11 @@ import {
   verifyGoogleIdToken,
   resolveGoogleUserId,
 } from "../services/google-auth.service.js";
-import { createSession, deleteSession } from "../services/session.service.js";
+import {
+  createSession,
+  deleteSession,
+  SESSION_TTL_SECONDS,
+} from "../services/session.service.js";
 import {
   findUserProfileById,
   findUserStatsById,
@@ -17,7 +21,7 @@ export const googleAuthVerifiction = async (req: Request, res: Response) => {
   const sessionToken = await createSession(userId);
 
   res.cookie("sessionToken", sessionToken, {
-    maxAge: 3600 * 1000,
+    maxAge: SESSION_TTL_SECONDS * 1000,
     httpOnly: true,
     sameSite: "lax",
   });

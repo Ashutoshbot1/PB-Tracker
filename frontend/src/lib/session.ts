@@ -7,8 +7,8 @@ import { cookies } from "next/headers";
  */
 export const SESSION_COOKIE = "pbt_session";
 
-/** Matches the API's Redis session TTL (EX 3600). */
-const SESSION_MAX_AGE = 60 * 60;
+/** Matches the API's session TTL: 24 hours from sign-in, not extended by use. */
+const SESSION_MAX_AGE = 24 * 60 * 60;
 
 export async function getSessionToken(): Promise<string | undefined> {
   const store = await cookies();
