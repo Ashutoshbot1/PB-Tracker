@@ -28,20 +28,29 @@ type Press = {
   timer?: number;
 };
 
-/** Where a press landed: on a grip (drag at once), elsewhere draggable, or not ours. */
+/** Where a press landed: on a grip, elsewhere draggable, or not ours. */
 export type PressKind = "grip" | "press" | null;
 
 const MOUSE_SLOP = 6;
 const TOUCH_SLOP = 10;
-const HOLD_MS = 280;
+/** A finger must hold the grip this long, so a scroll that starts there is not a drag. */
+const TOUCH_HOLD_MS = 450;
+/** A touch this soon after the page scrolled is stopping the scroll, not starting a drag. */
+const SCROLL_SETTLE_MS = 150;
 const EDGE = 70;
 /** Matches the settle transition in CSS. */
 const SETTLE_MS = 200;
 
+let lastScrollAt = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("scroll", () => (lastScrollAt = performance.now()), { passive: true, capture: true });
+}
+
 /**
- * Drag to reorder a vertical list. A press is a tap until it becomes a drag:
- * a mouse moves a few pixels, a finger holds still for a moment (a finger
- * that moves first is scrolling the page). A grip drags at once.
+ * Drag to reorder a vertical list. With a mouse, a grip drags at once and a
+ * press anywhere else becomes a drag after moving a few pixels. With a finger,
+ * only the grip drags, and only after a firm hold: a finger anywhere else, or
+ * one that moves first, is scrolling the page. A light buzz marks the start.
  *
  * The drag renders before anything is measured, so a list can change how it
  * looks while dragging (shrink its items) and the dragged item stays under
@@ -142,6 +151,8 @@ export function useDragSort<L extends HTMLElement, I extends HTMLElement>({
         if (popup && !popup.contains(e.currentTarget)) return;
         const kind = pressKind(e.target as HTMLElement);
         if (!kind) return;
+        const mouse = e.pointerType === "mouse";
+        if (!mouse && (kind !== "grip" || performance.now() - lastScrollAt < SCROLL_SETTLE_MS)) return;
         // Inner lists have their own drag; this press is theirs.
         e.stopPropagation();
         const p: Press = {
@@ -150,17 +161,23 @@ export function useDragSort<L extends HTMLElement, I extends HTMLElement>({
           x: e.clientX,
           y: e.clientY,
           pointerId: e.pointerId,
-          mouse: e.pointerType === "mouse",
+          mouse,
           item: e.currentTarget,
         };
-        if (kind === "grip") {
+        if (mouse && kind === "grip") {
           e.preventDefault();
           begin(p, e.clientY);
           return;
         }
         endPress();
         press.current = p;
-        if (!p.mouse) p.timer = window.setTimeout(() => press.current === p && begin(p, p.y), HOLD_MS);
+        if (!mouse) {
+          p.timer = window.setTimeout(() => {
+            if (press.current !== p) return;
+            navigator.vibrate?.(12);
+            begin(p, p.y);
+          }, TOUCH_HOLD_MS);
+        }
       },
       onPointerMove(e) {
         if (drag) {

@@ -9,7 +9,7 @@ import type { VideoInfo } from "@/lib/video";
 import { moveItem, useDragSort } from "@/hooks/use-drag-sort";
 import { useLocalOrder } from "@/hooks/use-local-order";
 import { useServerCall } from "@/hooks/use-server-call";
-import { PencilIcon, PlusIcon } from "@/components/ui/icons";
+import { GripIcon, PencilIcon, PlusIcon } from "@/components/ui/icons";
 import { VideosButton } from "@/components/video/exercise-videos";
 import { ExerciseSheet } from "./exercise-sheet";
 import { SetBars } from "./set-bars";
@@ -52,13 +52,15 @@ export function ExerciseCards({
     });
   }
 
-  // Drag a card by its heading. While one is dragged, every card folds down
-  // to its name and top set so the whole list fits in view.
+  // Drag a card by its heading with a mouse, or by its grip (phones) with a
+  // firm hold. While one is dragged, every card folds down to its name and
+  // top set so the whole list fits in view.
   const { drag, listRef, itemProps, offset } = useDragSort<HTMLOListElement, HTMLLIElement>({
     count: ordered.length,
     gap: 14, // .xcards gap
     disabled: readOnly || pending,
-    pressKind: (t) => (t.closest(".xcard-head") && !t.closest("button, a") ? "press" : null),
+    pressKind: (t) =>
+      t.closest(".xcard-grip") ? "grip" : t.closest(".xcard-head") && !t.closest("button, a") ? "press" : null,
     onDrop: commit,
   });
 
@@ -153,6 +155,11 @@ function ExerciseCard({
               <PencilIcon />
               Edit
             </button>
+          )}
+          {!readOnly && (
+            <span className="xcard-grip" aria-hidden>
+              <GripIcon />
+            </span>
           )}
         </div>
       </div>

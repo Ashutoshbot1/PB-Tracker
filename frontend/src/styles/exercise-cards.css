@@ -389,6 +389,9 @@
 .xbar-grip {
   cursor: grab;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .xbar[data-dragging] .xbar-grip {
@@ -437,6 +440,11 @@
 }
 
 /* Phones: no top-set line; Videos sits under the name, Edit stays top right. */
+/* Phones only: a mouse drags a card by its heading. */
+.xcard-grip {
+  display: none;
+}
+
 @media (max-width: 559px) {
   .xcard-title {
     font-size: 17px;
@@ -466,5 +474,33 @@
     grid-row: 2;
     grid-column: 1;
     justify-self: start;
+  }
+
+  /* The card's grip, at the right end of the videos row. Hold it to drag. */
+  .xcard-grip {
+    display: grid;
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: end;
+    place-items: center;
+    width: 36px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--ink-3);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .xcard-grip svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .xcard-grip:active,
+  .xcard[data-dragging] .xcard-grip {
+    background: var(--paper-2);
+    color: var(--ink);
   }
 }
