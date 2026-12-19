@@ -65,6 +65,13 @@ export const TrashIcon = (p: IconProps) => (
   </svg>
 );
 
+/** iOS-style share: a tray with an arrow out of it. */
+export const ShareIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2" />
+  </svg>
+);
+
 export const GripIcon = (p: IconProps) => (
   <svg {...base(p)} fill="currentColor" stroke="none">
     <circle cx="9" cy="6" r="1.6" />

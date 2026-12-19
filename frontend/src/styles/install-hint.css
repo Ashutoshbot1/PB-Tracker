@@ -1,0 +1,163 @@
+/* Add-to-home-screen card: floats above the tab bar (and the dock) on phones. */
+.install-hint {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--tabbar-h) + 12px);
+  z-index: 40;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 14px 14px 14px 16px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 0 12px 32px -14px var(--shadow);
+  animation: install-hint-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.install-hint[data-leaving] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+/* Phones pin the workout page's dock above the tab bar; sit above it too. */
+@media (max-width: 639px) {
+  body:has(.dock) .install-hint {
+    bottom: calc(var(--tabbar-h) + 84px);
+  }
+}
+
+@media (min-width: 900px) {
+  .install-hint {
+    bottom: 24px;
+  }
+}
+
+.install-hint-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.install-hint-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+}
+
+.install-hint-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.install-hint-points {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.install-hint-points li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.install-hint-points svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+}
+
+.install-hint-points .is-yes svg {
+  color: var(--accent);
+}
+
+.install-hint-points .is-no svg {
+  color: var(--danger);
+}
+
+:root[data-theme="dark"] .install-hint-points .is-yes svg {
+  color: var(--ok);
+}
+
+.install-hint-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.install-hint-steps {
+  margin: 0;
+  flex: 1 1 200px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.install-hint-steps strong {
+  color: var(--ink);
+}
+
+.install-hint-share {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0 2px;
+  vertical-align: -3px;
+  color: var(--info);
+}
+
+.install-hint-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  align-self: start;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.install-hint-close:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.install-hint-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+@keyframes install-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-hint,
+  .install-hint[data-leaving] {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

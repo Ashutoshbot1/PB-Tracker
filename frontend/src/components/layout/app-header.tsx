@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AppNav } from "@/components/layout/app-nav";
 import { Avatar } from "@/components/ui/avatar";
 import { Brand } from "@/components/ui/brand";
+import { InstallHint } from "@/components/ui/install-hint";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { getCurrentUser } from "@/lib/data";
 
@@ -26,6 +27,7 @@ export async function AppHeader() {
         </div>
       </header>
       <AppNav profilePicture={me?.profilePicture} />
+      <InstallHint />
     </>
   );
 }
