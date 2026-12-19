@@ -12,6 +12,7 @@ import type {
   CreatedWorkout,
   InsertWorkoutData,
   UpdateWorkoutBody,
+  WorkoutListItem,
   WorkoutDetail,
 } from "../types/workout.type.js";
 import { getExerciseSetByExerciseIds } from "./excercise-set.service.js";
@@ -25,7 +26,7 @@ export const createWorkout = async (
 
 export const getWorkoutsByUserId = async (
   userId: number,
-): Promise<CreatedWorkout[]> => {
+): Promise<WorkoutListItem[]> => {
   const workouts = await findWorkoutsByUserId(userId);
 
   return workouts;

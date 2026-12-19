@@ -42,6 +42,14 @@ export interface CreatedWorkout {
   createdAt: Date;
 }
 
+/** A workout in a list, with totals so cards need no extra requests. */
+export interface WorkoutListItem extends CreatedWorkout {
+  exercises: number;
+  sets: number;
+  /** Sum of weight × reps over sets that have a weight. */
+  volumeKg: number;
+}
+
 export interface WorkoutDetail extends CreatedWorkout {
   exercises: WorkoutExerciseWithSets[];
 }

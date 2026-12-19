@@ -3,7 +3,19 @@ import type {
   CreatedWorkout,
   InsertWorkoutData,
   UpdateWorkoutBody,
+  WorkoutListItem,
 } from "../types/workout.type.js";
+
+/** Columns for workout lists: the workout plus its exercise, set and volume totals. */
+const WORKOUT_LIST_SELECT = `
+  SELECT w.id, w.user_id AS "userId", w.is_public AS "isPublic", w.title, w.description, w.day,
+         w.created_at AS "createdAt",
+         (SELECT count(*) FROM exercises e WHERE e.workout_id = w.id)::int AS "exercises",
+         (SELECT count(*) FROM exercise_sets s JOIN exercises e ON e.id = s.exercise_id
+           WHERE e.workout_id = w.id)::int AS "sets",
+         (SELECT coalesce(sum(s.weight_kg * s.reps), 0) FROM exercise_sets s
+           JOIN exercises e ON e.id = s.exercise_id WHERE e.workout_id = w.id)::float8 AS "volumeKg"
+  FROM workouts w`;
 
 export const insertWorkout = async (
   workoutData: InsertWorkoutData,
@@ -19,12 +31,11 @@ export const insertWorkout = async (
 
 export const findWorkoutsByUserId = async (
   userId: number,
-): Promise<CreatedWorkout[]> => {
-  const { rows } = await pool.query<CreatedWorkout>(
-    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description, day, created_at AS "createdAt"
-     FROM workouts
-     WHERE user_id = $1
-     ORDER BY id DESC`,
+): Promise<WorkoutListItem[]> => {
+  const { rows } = await pool.query<WorkoutListItem>(
+    `${WORKOUT_LIST_SELECT}
+     WHERE w.user_id = $1
+     ORDER BY w.id DESC`,
     [userId],
   );
 
@@ -105,12 +116,11 @@ export const deleteWorkoutByWorkoutId = async (
 /** A user's shared workouts, newest first, as anyone signed in may see them. */
 export const findPublicWorkoutsByUserId = async (
   userId: number,
-): Promise<CreatedWorkout[]> => {
-  const { rows } = await pool.query<CreatedWorkout>(
-    `SELECT id, user_id AS "userId", is_public AS "isPublic", title, description, day, created_at AS "createdAt"
-     FROM workouts
-     WHERE user_id = $1 AND is_public = true
-     ORDER BY id DESC`,
+): Promise<WorkoutListItem[]> => {
+  const { rows } = await pool.query<WorkoutListItem>(
+    `${WORKOUT_LIST_SELECT}
+     WHERE w.user_id = $1 AND w.is_public = true
+     ORDER BY w.id DESC`,
     [userId],
   );
 
