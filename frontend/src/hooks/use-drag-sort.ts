@@ -135,6 +135,11 @@ export function useDragSort<L extends HTMLElement, I extends HTMLElement>({
     return {
       onPointerDown(e) {
         if (disabled || count < 2 || e.button !== 0 || drag) return;
+        // A popup opened from this item (its videos, say) still passes its
+        // presses up through the item. A long press there is for its own
+        // inputs (paste, select), never a drag of the item behind it.
+        const popup = (e.target as HTMLElement).closest("dialog");
+        if (popup && !popup.contains(e.currentTarget)) return;
         const kind = pressKind(e.target as HTMLElement);
         if (!kind) return;
         // Inner lists have their own drag; this press is theirs.
