@@ -1,0 +1,171 @@
+/* ---------- Workout page header (like the top of its card) ---------- */
+
+.whead {
+  display: grid;
+}
+
+.whead-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.whead-acts {
+  display: flex;
+  gap: 8px;
+}
+
+/* Edit and Delete beside the back link: soft blue and soft red. */
+.whead-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.whead-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.whead-btn.is-edit {
+  background: color-mix(in srgb, var(--info) 14%, transparent);
+  color: var(--info);
+}
+
+.whead-btn.is-edit:hover {
+  background: color-mix(in srgb, var(--info) 24%, transparent);
+}
+
+.whead-btn.is-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.whead-btn.is-danger:hover {
+  background: color-mix(in srgb, var(--danger) 22%, transparent);
+}
+
+.whead-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.whead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.2;
+}
+
+.whead-top .wcard-day {
+  gap: 8px;
+  font-size: 18px;
+}
+
+.whead-top .wcard-day svg {
+  width: 20px;
+  height: 20px;
+}
+
+.whead-share {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.whead-share .switch {
+  width: 40px;
+  height: 22px;
+}
+
+.whead-share .switch::after {
+  width: 16px;
+  height: 16px;
+}
+
+.whead-share .switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+
+.whead-share-label {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.whead-share-error {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  max-width: 260px;
+  margin: 0;
+}
+
+.whead-title {
+  margin: 4px 0 0;
+  font-size: clamp(30px, 7vw, 42px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.whead-desc {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.whead-add-desc {
+  justify-self: start;
+  margin-top: 2px;
+}
+
+/* ---------- Exercises heading with totals ---------- */
+
+.xhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.xhead-totals {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.xhead-totals span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  /* Counts are information, so purple; green stays for actions. */
+  background: color-mix(in srgb, var(--note) 14%, transparent);
+  color: color-mix(in srgb, var(--note) 75%, var(--ink));
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.xhead-totals b {
+  color: var(--note);
+  font-size: 15px;
+  font-weight: 800;
+}

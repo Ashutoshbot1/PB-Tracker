@@ -1,0 +1,252 @@
+/* ---------- Workouts page head ---------- */
+
+.wl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wl-count {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 16px;
+}
+
+.wl-new {
+  flex: none;
+}
+
+@media (max-width: 559px) {
+  .wl-head {
+    align-items: center;
+  }
+
+  .wl-new {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- Workout cards ---------- */
+
+/* Each card spans four rows of the grid and shares them through subgrid, so in
+   a row every title gets the height of the longest one and every card the same
+   height. On one column each card just takes its own height. */
+.wcard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 0;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) {
+  .wcard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wcard-grid > li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin-bottom: 14px;
+}
+
+.wcard {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  position: relative;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+/* The View exercises link covers the whole card; Edit, Add day and
+   Add description sit above it so they open the edit form instead. */
+.wcard-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+
+.wcard:has(.wcard-cta:hover) {
+  border-color: var(--rule-strong);
+  box-shadow: 0 8px 24px -16px var(--shadow);
+}
+
+.wcard-add,
+.wcard-edit {
+  position: relative;
+  z-index: 1;
+}
+
+.wcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+}
+
+.wcard-day {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.wcard-day-any {
+  color: var(--ink-3);
+}
+
+.wcard-day svg,
+.wcard-add svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.wcard-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wcard-add:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wcard-add-day {
+  min-height: 30px;
+  padding: 0 12px 0 9px;
+  border: 1px dashed var(--accent);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.wcard-add-day:hover {
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+.wcard-add-day svg {
+  width: 14px;
+  height: 14px;
+}
+
+.wcard-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--info) 14%, transparent);
+  color: var(--info);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wcard-edit svg {
+  width: 13px;
+  height: 13px;
+}
+
+.wcard-edit:hover {
+  background: color-mix(in srgb, var(--info) 24%, transparent);
+}
+
+.wcard-title {
+  display: -webkit-box;
+  align-self: start;
+  margin: 12px 0 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.wcard-body {
+  align-self: start;
+  min-width: 0;
+  margin-top: 4px;
+}
+
+.wcard-desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.wcard-foot {
+  align-self: end;
+  padding-top: 16px;
+}
+
+.wcard-cta {
+  width: 100%;
+}
+
+/* A transform would make the link the box its ::after covers, shrinking the
+   card-wide click area to the button the moment the card is pressed. */
+.wcard-cta:active:not(:disabled) {
+  transform: none;
+}
+
+.wcard-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+.wcard-cta.is-locked {
+  opacity: 0.45;
+}
+
+.wcard :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
