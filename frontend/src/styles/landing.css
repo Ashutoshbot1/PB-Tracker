@@ -418,6 +418,11 @@
   color: var(--ink);
 }
 
+/* The rep count itself takes the effort's colour, like its heading. */
+.effort-scale .effort-reps span {
+  color: var(--c);
+}
+
 /* Sharing: heading, then the chat, then the points on mobile.
    On desktop the chat sits to the right of the heading and points. */
 .share-layout {

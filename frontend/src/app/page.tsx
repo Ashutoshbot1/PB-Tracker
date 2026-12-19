@@ -37,12 +37,12 @@ const PHONE_WORKOUT: { title: string; sets: [number, number, Effort][] }[] = [
 
 /** Effort is picked by how many reps the lifter can do with the weight; same guide as the set form (lib/effort.ts). */
 const EFFORT_GUIDE: { effort: Effort; reps: string; text: React.ReactNode }[] = [
-  { effort: "easy", reps: "You can perform more than 13 reps", text: "A light weight you can move for many reps. Warm-ups and pump work." },
-  { effort: "medium", reps: "You can perform up to 10 reps", text: "A steady working set. Most of your training lives here." },
-  { effort: "hard", reps: "You can perform up to 8 reps", text: "A heavy working set. The last reps take real focus." },
+  { effort: "easy", reps: "more than 13 reps", text: "A light weight you can move for many reps. Warm-ups and pump work." },
+  { effort: "medium", reps: "up to 10 reps", text: "A steady working set. Most of your training lives here." },
+  { effort: "hard", reps: "up to 8 reps", text: "A heavy working set. The last reps take real focus." },
   {
     effort: "very_hard",
-    reps: "You can perform fewer than 6 reps",
+    reps: "fewer than 6 reps",
     text: (
       <>
         Your heaviest sets. Save these for chasing a new PB (<em>personal best</em>).
@@ -208,7 +208,9 @@ export default function HomePage() {
               {EFFORT_GUIDE.map(({ effort, reps, text }) => (
                 <li key={effort} style={{ ["--c" as string]: `var(--effort-${effort})` }}>
                   <h3>{effortLabel(effort)}</h3>
-                  <p className="effort-reps">{reps}</p>
+                  <p className="effort-reps">
+                    You can perform <span>{reps}</span>
+                  </p>
                   <p>{text}</p>
                 </li>
               ))}
