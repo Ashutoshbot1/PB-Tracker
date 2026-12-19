@@ -408,11 +408,13 @@
   color: var(--ink-2);
 }
 
+/* The rep guide under each effort: italic and bolder so it stands out,
+   in the same colour as before. */
 .effort-scale .effort-reps {
   margin-top: 4px;
-  font-family: var(--font-mono);
   font-size: 15px;
-  font-weight: 500;
+  font-style: italic;
+  font-weight: 700;
   color: var(--ink);
 }
 
