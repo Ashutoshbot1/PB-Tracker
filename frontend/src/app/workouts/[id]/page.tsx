@@ -29,12 +29,18 @@ export async function generateMetadata({ params }: PageProps<"/workouts/[id]">):
   };
 }
 
-export default async function WorkoutPage({ params }: PageProps<"/workouts/[id]">) {
+export default async function WorkoutPage({ params, searchParams }: PageProps<"/workouts/[id]">) {
   const { id } = await params;
+  // Set by "Add workout", so the new workout opens on its first exercise.
+  const addExercise = (await searchParams).add === "exercise";
   const { workout, isOwner } = await load(id);
   const videos = await getVideoInfos(workout.exercises.flatMap((exercise) => exercise.videoUrls ?? []));
 
-  return isOwner ? <OwnerView workout={workout} videos={videos} /> : <SharedView workout={workout} videos={videos} />;
+  return isOwner ? (
+    <OwnerView workout={workout} videos={videos} addExercise={addExercise} />
+  ) : (
+    <SharedView workout={workout} videos={videos} />
+  );
 }
 
 /** "Exercises" with the workout's totals on the right: 12 exercises · 27 sets. */
@@ -61,7 +67,7 @@ function ExercisesHead({ workout }: { workout: WorkoutDetail }) {
 
 type ViewProps = { workout: WorkoutDetail; videos: Record<string, VideoInfo> };
 
-function OwnerView({ workout, videos }: ViewProps) {
+function OwnerView({ workout, videos, addExercise }: ViewProps & { addExercise: boolean }) {
   const empty = workout.exercises.length === 0;
 
   return (
@@ -75,7 +81,7 @@ function OwnerView({ workout, videos }: ViewProps) {
         ) : (
           <ExerciseCards workoutId={workout.id} exercises={workout.exercises} videos={videos} />
         )}
-        <AddExercise workoutId={workout.id} />
+        <AddExercise workoutId={workout.id} openOnLoad={addExercise} />
       </section>
     </div>
   );

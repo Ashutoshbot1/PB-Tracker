@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { addExercise } from "@/app/actions/workouts";
 import { effortLabel } from "@/lib/effort";
 import { LIMITS } from "@/lib/form";
@@ -17,9 +17,20 @@ type DraftSet = Draft & { key: number };
 
 const START: Draft = { weight: "20", reps: "10", effort: "medium" };
 
-/** "Add exercise" button (docked at the bottom on phones) that opens the sheet. */
-export function AddExercise({ workoutId }: { workoutId: number }) {
-  const [open, setOpen] = useState(false);
+/**
+ * "Add exercise" button (docked at the bottom on phones) that opens the sheet.
+ * `openOnLoad` opens it straight away, for a workout that was just added.
+ */
+export function AddExercise({ workoutId, openOnLoad = false }: { workoutId: number; openOnLoad?: boolean }) {
+  const [open, setOpen] = useState(openOnLoad);
+
+  // Drop ?add=exercise from the address, so a reload or Back does not open it again.
+  useEffect(() => {
+    if (!openOnLoad) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("add");
+    window.history.replaceState(window.history.state, "", url);
+  }, [openOnLoad]);
   return (
     <>
       <div className="dock">

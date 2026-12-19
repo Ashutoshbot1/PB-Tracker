@@ -103,7 +103,8 @@ export async function createWorkout(_prev: ActionState, formData: FormData): Pro
   });
   if (!state.ok || !result.workout) return state;
 
-  redirect(`/workouts/${result.workout.id}`);
+  // Straight on to the first exercise.
+  redirect(`/workouts/${result.workout.id}?add=exercise`);
 }
 
 export async function updateWorkoutDetails(
