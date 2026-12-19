@@ -1,5 +1,5 @@
 -- Up Migration
-ALTER TABLE workouts ADD COLUMN day TEXT CHECK (
+ALTER TABLE workouts ADD COLUMN IF NOT EXISTS day TEXT CHECK (
     day IN ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
 );
 
