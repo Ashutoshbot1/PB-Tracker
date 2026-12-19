@@ -203,3 +203,9 @@ a.lifter-card:focus-visible {
   font-size: 14px;
   color: var(--ink-3);
 }
+
+@media (max-width: 559px) {
+  .home-title {
+    font-size: 24px;
+  }
+}

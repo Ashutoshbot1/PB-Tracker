@@ -438,6 +438,10 @@
 
 /* Phones: no top-set line; Videos sits under the name, Edit stays top right. */
 @media (max-width: 559px) {
+  .xcard-title {
+    font-size: 17px;
+  }
+
   .xcard-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

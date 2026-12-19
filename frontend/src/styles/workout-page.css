@@ -169,3 +169,44 @@
   font-size: 15px;
   font-weight: 800;
 }
+
+/* Phones: a tighter workout page. Smaller title, actions, counts and the
+   docked Add exercise button. */
+@media (max-width: 559px) {
+  .whead-title {
+    font-size: 24px;
+  }
+
+  .whead-btn {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .whead-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .xhead .section-title {
+    font-size: 18px;
+  }
+
+  .xhead-totals {
+    gap: 4px;
+  }
+
+  .xhead-totals span {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .xhead-totals b {
+    font-size: 12px;
+  }
+
+  .dock .btn-lg {
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
