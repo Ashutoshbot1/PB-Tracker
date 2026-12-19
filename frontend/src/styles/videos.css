@@ -13,13 +13,13 @@
   align-items: center;
   gap: 8px;
   padding: 8px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--card-border);
   border-radius: 14px;
   background: var(--card);
 }
 
 .vcard:has(.vcard-link:hover) {
-  border-color: var(--rule-strong);
+  border-color: var(--field-border);
 }
 
 .vcard-link {
@@ -257,7 +257,7 @@ button.vcard-link {
   gap: 10px;
   min-width: 0;
   padding: 6px 6px 6px 6px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   background: var(--paper);
 }
@@ -370,13 +370,13 @@ button.vcard-link {
   min-width: 0;
   height: 44px;
   padding: 0 12px;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--field-border);
   border-radius: 12px;
   background: var(--card);
 }
 
 .vlink-input .wsheet-input:focus {
-  border-color: var(--accent);
+  border-color: var(--field-focus);
 }
 
 .vlink-input .wsheet-input[aria-invalid="true"] {
@@ -430,4 +430,10 @@ button.vcard-link {
 .vlink-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
+}
+
+/* Done (or Save, with a link typed in) sits small on the right, Cancel on the left. */
+.vdone {
+  margin-left: auto;
+  padding: 0 18px;
 }

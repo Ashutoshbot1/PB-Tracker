@@ -267,7 +267,7 @@
 
 .bigstep-value input:focus {
   outline: none;
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--field-focus);
 }
 
 .bigstep-value span {

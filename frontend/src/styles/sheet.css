@@ -150,7 +150,7 @@ html:has(dialog[open]) {
 }
 
 .wsheet-row:focus-within {
-  box-shadow: 0 0 0 2px var(--accent);
+  box-shadow: 0 0 0 2px var(--field-focus);
 }
 
 .wsheet-input::placeholder {
@@ -306,7 +306,7 @@ html:has(dialog[open]) {
     padding-top: 6px;
   }
 
-  /* Full screen (add and edit workout or exercise): no handle, no drag, a smaller title,
+  /* Full screen (add and edit workout or exercise, videos): no handle, no drag, a smaller title,
      compact day picker and footer buttons, footer kept at the bottom. */
   .wdialog.is-full {
     height: var(--visible-height, 100dvh);

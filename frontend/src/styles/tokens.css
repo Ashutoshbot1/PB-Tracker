@@ -24,6 +24,10 @@
   --note: #6a45c2;
   --note-soft: #ebe5f8;
   --note-ink: #4a3290;
+  /* Borders of cards and inputs inside forms, and an input's focus ring. */
+  --card-border: var(--rule);
+  --field-border: var(--rule-strong);
+  --field-focus: var(--accent);
   --danger-soft-hover: #eccac2;
   --shadow: rgb(13 13 13 / 0.45);
 
@@ -70,6 +74,9 @@
   --note: #c9b6ff;
   --note-soft: #272250;
   --note-ink: #ddd2ff;
+  --card-border: #2f3f60;
+  --field-border: #3a4e78;
+  --field-focus: #7ea6e8;
   --shadow: rgb(0 0 0 / 0.6);
 
   --effort-easy: #7fc79a;
@@ -109,6 +116,9 @@
     --note: #c9b6ff;
     --note-soft: #272250;
     --note-ink: #ddd2ff;
+    --card-border: #2f3f60;
+    --field-border: #3a4e78;
+    --field-focus: #7ea6e8;
     --shadow: rgb(0 0 0 / 0.6);
 
     --effort-easy: #7fc79a;

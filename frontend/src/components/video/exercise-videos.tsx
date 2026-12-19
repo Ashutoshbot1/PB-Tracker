@@ -6,6 +6,7 @@ import { isHttpUrl, LIMITS } from "@/lib/form";
 import { idleState, type ActionState, type Exercise } from "@/lib/types";
 import { videoHost, videoThumb, youtubeId, type VideoInfo } from "@/lib/video";
 import { ConfirmDelete } from "@/components/ui/confirm-delete";
+import { BusyLabel } from "@/components/ui/form-bits";
 import { CheckIcon, PencilIcon, PlayIcon, PlusIcon, TrashIcon, XIcon } from "@/components/ui/icons";
 import { Sheet, useSheet } from "@/components/ui/sheet";
 import { VideoPlayer } from "@/components/video/video-player";
@@ -63,7 +64,8 @@ function VideosSheet({ workoutId, exercise, videos, readOnly, onClose }: VideoPr
   const add = useServerCall();
   const full = urls.length >= LIMITS.videoUrls;
 
-  function submitNew() {
+  /** Adds the typed link; with `thenClose`, closes the sheet once it is saved. */
+  function submitNew(thenClose = false) {
     const url = draft.trim();
     if (!url) return;
     if (!isHttpUrl(url)) {
@@ -74,9 +76,15 @@ function VideosSheet({ workoutId, exercise, videos, readOnly, onClose }: VideoPr
     setDraftError(null);
     add.run(
       () => saveUrls(workoutId, exercise, [...urls, url]),
-      () => setDraft(""),
+      () => {
+        setDraft("");
+        if (thenClose) sheet.close();
+      },
     );
   }
+
+  // A link typed but not yet added is saved by the footer button too.
+  const unsaved = !readOnly && !full && draft.trim() !== "";
 
   return (
     <Sheet
@@ -88,10 +96,27 @@ function VideosSheet({ workoutId, exercise, videos, readOnly, onClose }: VideoPr
         e.preventDefault();
         if (!readOnly && !full) submitNew();
       }}
+      fullOnPhone
       footer={
-        <button type="button" className="btn btn-accent" onClick={sheet.close}>
-          Done
-        </button>
+        <>
+          {!readOnly && (
+            <button type="button" className="btn btn-quiet btn-sm" onClick={sheet.close}>
+              Cancel
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn btn-accent btn-sm vdone"
+            disabled={add.pending}
+            aria-busy={add.pending || undefined}
+            data-busy={add.pending || undefined}
+            onClick={() => (unsaved ? submitNew(true) : sheet.close())}
+          >
+            <BusyLabel pending={add.pending} pendingText="Saving">
+              {unsaved ? "Save" : "Done"}
+            </BusyLabel>
+          </button>
+        </>
       }
     >
       {urls.length === 0 ? (
