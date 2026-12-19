@@ -1,0 +1,370 @@
+/* New exercise sheet */
+.wsheet-optional {
+  margin-left: 6px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.nset-list {
+  display: grid;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nset {
+  min-height: 48px;
+}
+
+.nset-text {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px auto auto minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 6px 0 12px;
+  pointer-events: none;
+}
+
+.nset-text .xbar-act {
+  pointer-events: auto;
+}
+
+.nset-text .xbar-effort {
+  justify-self: end;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.nset-no {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.nset-text .xbar-kg {
+  font-size: 18px;
+}
+
+.nset-text .xbar-reps {
+  font-size: 16px;
+}
+
+.nset-editor {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.nset-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  margin-bottom: -4px;
+}
+
+.nset-editor-title {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nset-editor .bigstep-btn {
+  background: var(--card);
+}
+
+.nset-add {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--card);
+}
+
+@media (max-width: 559px) {
+  .nset-text {
+    grid-template-columns: 16px auto auto minmax(0, 1fr) 30px;
+    gap: 8px;
+  }
+
+  .nset-text .xbar-effort {
+    font-size: 12px;
+  }
+}
+
+.xconfirm-set {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.xcard-add:focus-visible,
+.xcard-edit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.xbars-head-m {
+  display: none;
+}
+
+.xbars-head span:last-child:not(:nth-child(4)) {
+  text-align: center;
+}
+
+/* Phones: weight × reps on one line, effort under it, actions on the right. */
+@media (max-width: 559px) {
+  .xcard {
+    padding: 14px;
+  }
+
+  .xbars-head,
+  .xbars-head[data-actions] {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+
+  .xbars-head span {
+    display: none;
+  }
+
+  .xbars-head .xbars-head-m,
+  .xbars-head[data-actions] span:last-child {
+    display: block;
+  }
+
+  .xbar-text,
+  .xbar-text:has(.xbar-acts) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "kg reps acts"
+      "effort effort acts";
+    column-gap: 8px;
+    row-gap: 2px;
+    align-content: center;
+    height: 62px;
+    padding: 0 6px 0 12px;
+  }
+
+  .xbar-text .xbar-kg {
+    grid-area: kg;
+    font-size: 19px;
+  }
+
+  .xbar-text .xbar-reps {
+    grid-area: reps;
+    font-size: 17px;
+  }
+
+  .xbar-text .xbar-effort {
+    grid-area: effort;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .xbar-text .xbar-acts {
+    grid-area: acts;
+    gap: 4px;
+  }
+
+  .xbar-act {
+    width: 30px;
+    height: 32px;
+  }
+}
+
+.xcard-empty {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.xcard-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 46px;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.xcard-add:hover {
+  background: var(--accent-soft);
+}
+
+.xcard-add svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Set sheet: big steppers */
+
+.bigstep-row {
+  gap: 14px;
+}
+
+.bigstep {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+}
+
+.bigstep-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--accent);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bigstep-btn:hover {
+  border-color: var(--accent);
+}
+
+.bigstep-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  cursor: text;
+}
+
+.bigstep-value input {
+  min-width: 2ch;
+  max-width: 6ch;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.bigstep-value input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.bigstep-value span {
+  color: var(--ink-3);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bigstep-hint {
+  text-align: center;
+}
+
+/* Effort tabs: each its own bordered pill in its colour; the chosen one is filled. */
+.effort-pick {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.effort-seg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.effort-seg [data-effort="easy"],
+.effort-hint[data-effort="easy"] {
+  --c: var(--effort-easy);
+}
+
+.effort-seg [data-effort="medium"],
+.effort-hint[data-effort="medium"] {
+  --c: var(--effort-medium);
+}
+
+.effort-seg [data-effort="hard"],
+.effort-hint[data-effort="hard"] {
+  --c: var(--effort-hard);
+}
+
+.effort-seg [data-effort="very_hard"],
+.effort-hint[data-effort="very_hard"] {
+  --c: var(--effort-very_hard);
+}
+
+.effort-seg button {
+  min-height: 40px;
+  padding: 0 4px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-radius: 10px;
+  background: var(--card);
+  color: color-mix(in srgb, var(--c) 80%, var(--ink));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.effort-seg button:hover {
+  background: color-mix(in srgb, var(--c) 10%, var(--card));
+}
+
+.effort-seg button[aria-checked="true"] {
+  border-color: var(--c);
+  background: var(--c);
+  color: var(--card);
+}
+
+.effort-seg button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.effort-hint {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--c);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.xmove {
+  gap: 10px;
+}
+
+.xmove-btns {
+  display: flex;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xbars[data-dragging] .xbar {
+    transition: none;
+  }
+}
