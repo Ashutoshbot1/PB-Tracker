@@ -306,7 +306,7 @@ html:has(dialog[open]) {
     padding-top: 6px;
   }
 
-  /* Full screen (add and edit workout): no handle, no drag, a smaller title,
+  /* Full screen (add and edit workout or exercise): no handle, no drag, a smaller title,
      compact day picker and footer buttons, footer kept at the bottom. */
   .wdialog.is-full {
     height: var(--visible-height, 100dvh);

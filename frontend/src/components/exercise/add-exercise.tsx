@@ -83,7 +83,8 @@ function AddExerciseSheet({ workoutId, onClose }: { workoutId: number; onClose: 
     <Sheet
       sheet={sheet}
       id={id}
-      title="New exercise"
+      title="Add exercise"
+      fullOnPhone
       focus='[name="title"]'
       onSubmit={onSubmit}
       onChange={onChange}

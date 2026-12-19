@@ -36,6 +36,7 @@ export function ExerciseSheet({
       sheet={sheet}
       id={id}
       title="Edit exercise"
+      fullOnPhone
       focus='[name="title"]'
       onSubmit={onSubmit}
       onChange={onChange}
