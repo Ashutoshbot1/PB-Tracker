@@ -1,0 +1,266 @@
+/* ---------- Layout ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.wrap-wide {
+  max-width: 1280px;
+}
+
+/* Signed-in pages (and their header) use more of a wide screen than the
+   reading-width .wrap. */
+.page,
+.wrap-app {
+  max-width: 960px;
+}
+
+.page {
+  padding-top: 20px;
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding-top: 36px;
+    padding-bottom: 80px;
+  }
+}
+
+.stack > * + * {
+  margin-top: var(--stack, 16px);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(8px);
+  -webkit-backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The header spans the same wide frame on every page, even where the content below is narrow. */
+.topbar-inner {
+  max-width: 1280px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+/* Landing page header: brand, section links, call to action. */
+.topbar-home {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.section-nav ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.section-nav a:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+
+.section-nav a[aria-current] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+section[id] {
+  scroll-margin-top: 112px;
+}
+
+/* Mobile: the links become a strip under the header. It slides up behind the
+   header while the page scrolls and drops back once scrolling stops. */
+@media (max-width: 899px) {
+  .section-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    /* A shade darker than the header, so it reads as its own strip. */
+    background: color-mix(in srgb, var(--paper-2) 96%, transparent);
+    backdrop-filter: saturate(1.4) blur(8px);
+    -webkit-backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid var(--rule);
+    transition:
+      transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 320ms ease;
+  }
+
+  .section-nav[data-hidden] {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .section-nav ul {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px var(--gutter);
+  }
+
+  .section-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Centred, but still scrollable from the first link when the screen is too narrow. */
+  .section-nav li:first-child {
+    margin-left: auto;
+  }
+
+  .section-nav li:last-child {
+    margin-right: auto;
+  }
+
+  .section-nav a {
+    font-size: 14px;
+  }
+
+}
+
+/* Desktop: links sit in the middle of the header. */
+@media (min-width: 900px) {
+  .topbar-home {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-nav {
+    transition: none;
+  }
+}
+
+/* Light/dark switch: a pill with the sun on the left and the moon on the
+   right. The knob slides under the active icon. */
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  flex: none;
+  width: 64px;
+  height: 34px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 3px var(--shadow);
+  transition: transform 320ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+:root[data-theme="dark"] .theme-knob {
+  transform: translateX(30px);
+}
+
+.theme-icon {
+  position: relative;
+  justify-self: center;
+  width: 16px;
+  height: 16px;
+  transition: color 320ms ease;
+}
+
+/* The icon sitting on the knob takes the knob's text colour. */
+:root:not([data-theme="dark"]) .theme-icon-sun,
+:root[data-theme="dark"] .theme-icon-moon {
+  color: var(--accent-ink);
+}
+
+/* Small phones: logo, switch and button do not fit in one row with the name,
+   so the homepage header shows the mark alone (the link keeps its label). */
+@media (max-width: 419px) {
+  .topbar-home .brand > span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-knob,
+  .theme-icon {
+    transition: none;
+  }
+}

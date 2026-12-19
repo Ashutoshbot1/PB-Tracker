@@ -1,0 +1,183 @@
+/* ---------- Forms ---------- */
+
+.form-error {
+  padding: 10px 12px;
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* A rejected field after Save: it shakes once and its red ring pulses. */
+.is-flagged {
+  animation: flag-field 1.2s ease-out;
+}
+
+@keyframes flag-field {
+  0% {
+    transform: translateX(0);
+    box-shadow: 0 0 0 2px var(--danger);
+  }
+  6% {
+    transform: translateX(-6px);
+  }
+  12% {
+    transform: translateX(6px);
+  }
+  18% {
+    transform: translateX(-4px);
+  }
+  24% {
+    transform: translateX(3px);
+  }
+  30% {
+    transform: translateX(0);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--danger) 35%, transparent);
+  }
+  55% {
+    box-shadow: 0 0 0 2px var(--danger);
+  }
+  80% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--danger) 35%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 2px var(--danger);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-flagged {
+    animation: none;
+  }
+}
+
+/* The message under one field. */
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* A message shakes in when it appears, and again when the same mistake is
+   made twice. */
+.field-error,
+.form-error {
+  animation: field-nudge 0.45s ease-out;
+}
+
+.field-error.is-nudged {
+  animation-name: field-nudge-again;
+}
+
+@keyframes field-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes field-nudge-again {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-error,
+  .field-error.is-nudged,
+  .form-error {
+    animation: none;
+  }
+}
+
+.field-error::before {
+  content: "!";
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.bigstep-row .field-error {
+  justify-content: center;
+}
+
+/* Switch */
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 52px;
+  height: 30px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rule-strong);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 150ms ease;
+}
+
+.switch[aria-checked="true"] {
+  background: var(--ok);
+}
+
+.switch[aria-checked="true"]::after {
+  transform: translateX(22px);
+}
+
+.switch:disabled {
+  opacity: 0.6;
+}

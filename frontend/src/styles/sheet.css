@@ -1,0 +1,308 @@
+/* Edit workout dialog */
+
+.wdialog {
+  width: min(100% - 32px, 480px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: auto;
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.wdialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.wdialog[open] {
+  animation: wdialog-in 200ms ease-out;
+}
+
+.wdialog[open]::backdrop {
+  animation: wdialog-fade 200ms ease-out;
+}
+
+.wdialog.is-closing {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 200ms ease-in,
+    transform 200ms ease-in;
+}
+
+.wdialog.is-closing::backdrop {
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+
+@keyframes wdialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes wdialog-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes wdialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.wsheet {
+  background: var(--paper-2);
+}
+
+.wsheet-grab {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.wsheet-handle {
+  display: none;
+}
+
+.wsheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 10px 12px 20px;
+}
+
+.wsheet-bar h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.wsheet-foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.wsheet-body {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.wsheet-body .form-error {
+  margin: 0;
+}
+
+.wsheet-row {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.wsheet-label {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wsheet-input {
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.wsheet-input:focus {
+  outline: none;
+}
+
+.wsheet-row:focus-within {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.wsheet-input::placeholder {
+  color: var(--ink-3);
+}
+
+.wsheet-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* A rejected field: the box turns red (focused or not) and its message sits
+   under the input. The text itself stays readable. */
+.wsheet-row:has(> [aria-invalid="true"]),
+.wsheet-row:has(> .bigstep [aria-invalid="true"]) {
+  box-shadow: 0 0 0 2px var(--danger);
+}
+
+.bigstep-value input[aria-invalid="true"] {
+  border-bottom-color: var(--danger);
+  color: var(--danger);
+}
+
+.wsheet-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 4px;
+}
+
+.wsheet-day {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wsheet-day-dot {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.wsheet-day:hover .wsheet-day-dot {
+  border-color: var(--accent);
+}
+
+.wsheet-day[aria-checked="true"] {
+  color: var(--accent);
+}
+
+.wsheet-day[aria-checked="true"] .wsheet-day-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.wsheet-day:focus-visible {
+  outline: none;
+}
+
+.wsheet-day:focus-visible .wsheet-day-dot {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Help text in a form: bold, so it reads as information. */
+.wsheet-hint {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wsheet-share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wsheet-share > span {
+  display: grid;
+}
+
+.wsheet-share .wsheet-hint {
+  margin-top: 2px;
+}
+
+.wsheet-share-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wsheet-foot .btn {
+  min-width: 120px;
+}
+
+@media (max-width: 559px) {
+  .wdialog {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: 20px 20px 0 0;
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .wdialog[open] {
+    animation: wdialog-up 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .wdialog.is-dragging {
+    transition: none;
+  }
+
+  .wdialog.is-closing {
+    opacity: 1;
+    transform: translateY(100%) !important;
+    transition: transform 220ms ease-in;
+  }
+
+  .wsheet-grab {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .wdialog.is-dragging .wsheet-grab {
+    cursor: grabbing;
+  }
+
+  .wsheet-handle {
+    display: block;
+    width: 40px;
+    height: 5px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: var(--rule-strong);
+  }
+
+  .wsheet-bar {
+    padding-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wdialog,
+  .wdialog[open],
+  .wdialog[open]::backdrop,
+  .wdialog.is-closing,
+  .wdialog.is-closing::backdrop {
+    animation: none;
+    transition: none;
+  }
+}
