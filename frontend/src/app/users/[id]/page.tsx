@@ -7,6 +7,7 @@ import { ChevronLeftIcon } from "@/components/ui/icons";
 import { WorkoutCard } from "@/components/workout/workout-card";
 import { getCurrentUserId, getLifter, parseId } from "@/lib/data";
 import { formatMonthYear, plural } from "@/lib/format";
+import { compareByWeekday } from "@/lib/weekday";
 
 async function load(rawId: string) {
   const id = parseId(rawId);
@@ -58,7 +59,7 @@ export default async function LifterPage({ params }: PageProps<"/users/[id]">) {
           </h2>
           {workouts.length > 0 && (
             <ul className="wcard-grid" aria-label={`${name}'s shared workouts`}>
-              {workouts.map((workout) => (
+              {workouts.toSorted(compareByWeekday).map((workout) => (
                 <li key={workout.id}>
                   <WorkoutCard workout={workout} />
                 </li>
