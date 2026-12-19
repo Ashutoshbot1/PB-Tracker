@@ -81,7 +81,7 @@
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 22%, transparent);
+  background: var(--danger-soft-hover);
 }
 
 .btn-danger.is-armed,

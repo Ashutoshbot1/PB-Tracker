@@ -4,7 +4,7 @@ export const THEME_KEY = "pbt-theme";
 export type Theme = "light" | "dark";
 
 /** Browser bar colour for each theme. Keep in step with --paper in globals.css. */
-export const THEME_COLOR: Record<Theme, string> = { light: "#f5f2ea", dark: "#12241c" };
+export const THEME_COLOR: Record<Theme, string> = { light: "#f5f2ea", dark: "#0e131d" };
 
 /**
  * Runs in <head> before the page paints, so there is no flash of the wrong theme.

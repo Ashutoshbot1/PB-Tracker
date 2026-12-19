@@ -327,12 +327,12 @@ button.vcard-link {
 }
 
 .vlink-btn.is-edit {
-  background: color-mix(in srgb, var(--info) 14%, transparent);
+  background: var(--info-soft);
   color: var(--info);
 }
 
 .vlink-btn.is-edit:hover {
-  background: color-mix(in srgb, var(--info) 24%, transparent);
+  background: var(--info-soft-hover);
 }
 
 .vlink-btn.is-danger {
@@ -341,7 +341,7 @@ button.vcard-link {
 }
 
 .vlink-btn.is-danger:hover {
-  background: color-mix(in srgb, var(--danger) 22%, transparent);
+  background: var(--danger-soft-hover);
 }
 
 .vlink-btn {

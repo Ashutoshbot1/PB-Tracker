@@ -170,7 +170,7 @@
   padding: 0 9px;
   border: 0;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--info) 14%, transparent);
+  background: var(--info-soft);
   color: var(--info);
   font: inherit;
   font-size: 13px;
@@ -184,7 +184,7 @@
 }
 
 .wcard-edit:hover {
-  background: color-mix(in srgb, var(--info) 24%, transparent);
+  background: var(--info-soft-hover);
 }
 
 .wcard-title {

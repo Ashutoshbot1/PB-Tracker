@@ -149,7 +149,7 @@
   padding: 0 11px;
   border: 0;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--info) 14%, transparent);
+  background: var(--info-soft);
   color: var(--info);
   font: inherit;
   font-size: 13px;
@@ -158,7 +158,7 @@
 }
 
 .xcard-edit:hover {
-  background: color-mix(in srgb, var(--info) 24%, transparent);
+  background: var(--info-soft-hover);
 }
 
 .xcard-edit svg {
@@ -363,22 +363,22 @@
 
 /* Set row: edit in blue, delete in red, each on a soft pad of its colour. */
 .xbar-act.is-edit {
-  background: color-mix(in srgb, var(--info) 16%, var(--card));
+  background: var(--info-soft);
   color: var(--info);
 }
 
 .xbar-act.is-edit:hover {
-  background: color-mix(in srgb, var(--info) 26%, var(--card));
+  background: var(--info-soft-hover);
   color: var(--info);
 }
 
 .xbar-act.xbar-del {
-  background: color-mix(in srgb, var(--danger) 14%, var(--card));
+  background: var(--danger-soft);
   color: var(--danger);
 }
 
 .xbar-act.xbar-del:hover {
-  background: color-mix(in srgb, var(--danger) 24%, var(--card));
+  background: var(--danger-soft-hover);
   color: var(--danger);
 }
 
