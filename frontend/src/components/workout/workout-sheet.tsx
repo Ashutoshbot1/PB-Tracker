@@ -84,7 +84,7 @@ export function WorkoutSheet({
     <Sheet
       sheet={sheet}
       id={id}
-      title={isEdit ? "Edit workout" : "New workout"}
+      title={isEdit ? "Edit workout" : "Add workout"}
       focus={focus === "day" ? '.wsheet-day[aria-checked="true"], .wsheet-day' : `[name="${focus}"]`}
       onSubmit={onSubmit}
       onChange={onChange}
