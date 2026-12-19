@@ -1,0 +1,433 @@
+/* Videos sheet: one card per video, thumbnail on the left. */
+.vlist {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vcard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.vcard:has(.vcard-link:hover) {
+  border-color: var(--rule-strong);
+}
+
+.vcard-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.vcard-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.vcard-thumb {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 112px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.vcard-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vcard-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+}
+
+.vcard-play svg {
+  width: 13px;
+  height: 13px;
+  margin-left: 2px;
+}
+
+.vcard-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.vcard-title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.vcard-sub {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vcard-acts {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.vcard.is-editing {
+  display: grid;
+  gap: 0;
+  padding: 8px;
+}
+
+.vcard.is-editing .field-error {
+  margin: 6px 2px 0;
+}
+
+button.vcard-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* YouTube player: a modal as wide as the page, full screen on Expand. */
+.vplayer {
+  width: min(960px, calc(100% - 24px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.vplayer::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+.vplayer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vplayer-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vplayer-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+  cursor: pointer;
+}
+
+.vplayer-btn:hover {
+  background: rgb(255 255 255 / 0.28);
+}
+
+.vplayer-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.vplayer-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.vplayer-frame {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+  aspect-ratio: 16 / 9;
+}
+
+.vplayer-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Expanded: the player covers the window; the video keeps 16:9 inside. */
+.vplayer.is-expanded {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: #000;
+}
+
+.vplayer.is-expanded .vplayer-frame {
+  flex: 1;
+  min-height: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+
+@media (max-width: 559px) {
+  .vcard-thumb {
+    width: 88px;
+  }
+
+  .vcard-title {
+    font-size: 14px;
+  }
+}
+
+/* The videos sheet with no video yet. */
+.vempty {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Reference video links inside a form */
+.vlinks {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vlink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 6px 6px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.vlink-thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.vlink-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vlink-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.vlink-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.vlink-url {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Video links (in forms and the videos sheet): edit on light blue, bin on
+   light red, close together. */
+.vlink .vlink-btn,
+.vcard-acts .vlink-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.vlink .vlink-btn svg,
+.vcard-acts .vlink-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.vlink .vlink-btn + .vlink-btn {
+  margin-left: -4px;
+}
+
+.vcard-acts:has(.vlink-btn) {
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.vlink-btn.is-edit {
+  background: color-mix(in srgb, var(--info) 14%, transparent);
+  color: var(--info);
+}
+
+.vlink-btn.is-edit:hover {
+  background: color-mix(in srgb, var(--info) 24%, transparent);
+}
+
+.vlink-btn.is-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.vlink-btn.is-danger:hover {
+  background: color-mix(in srgb, var(--danger) 22%, transparent);
+}
+
+.vlink-btn {
+  position: relative;
+}
+
+.vlink-btn .spinner {
+  width: 16px;
+  height: 16px;
+}
+
+.vlink-btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* The link field is its own box; the tick and bin sit outside it. */
+.vlink-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vlink-input .wsheet-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.vlink-input .wsheet-input:focus {
+  border-color: var(--accent);
+}
+
+.vlink-input .wsheet-input[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1.5px var(--danger);
+}
+
+.vlink-input .vlink-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+
+.vlink-input .vlink-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.vlink-input .vlink-btn.is-keep {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.vlink-input .vlink-btn.is-keep:hover {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.vlink-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.vlink-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.vlink-btn:hover {
+  background: var(--paper-2);
+}
+
+.vlink-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
