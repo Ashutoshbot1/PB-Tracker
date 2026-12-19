@@ -35,12 +35,12 @@ const PHONE_WORKOUT: { title: string; sets: [number, number, Effort][] }[] = [
   },
 ];
 
-/** Effort is picked by how many reps the set had. Ranges do not overlap. */
+/** Effort is picked by how many reps the lifter can do with the weight; same guide as the set form (lib/effort.ts). */
 const EFFORT_GUIDE: { effort: Effort; reps: string; text: string }[] = [
-  { effort: "easy", reps: "14+ reps", text: "A light weight you can move for many reps. Warm-ups and pump work." },
-  { effort: "medium", reps: "11–13 reps", text: "A steady working set. Most of your training lives here." },
-  { effort: "hard", reps: "8–10 reps", text: "A heavy working set. The last reps take real focus." },
-  { effort: "very_hard", reps: "Under 8 reps", text: "Your heaviest sets. Save these for chasing a new PB." },
+  { effort: "easy", reps: "More than 13 reps", text: "A light weight you can move for many reps. Warm-ups and pump work." },
+  { effort: "medium", reps: "Up to 10 reps", text: "A steady working set. Most of your training lives here." },
+  { effort: "hard", reps: "Up to 8 reps", text: "A heavy working set. The last reps take real focus." },
+  { effort: "very_hard", reps: "Fewer than 6 reps", text: "Your heaviest sets. Save these for chasing a new PB." },
 ];
 const FAQ: FaqItem[] = [
   {
@@ -113,8 +113,8 @@ export default function HomePage() {
           <SectionNav links={SECTIONS} />
           <div className="topbar-actions">
             <ThemeToggle />
-            <Link href="/workouts" className="btn btn-primary btn-sm">
-              Log a workout
+            <Link href="/login" className="btn btn-primary btn-sm">
+              Log in
             </Link>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function HomePage() {
               <h2 id="effort-title">How hard was that set?</h2>
               <p>
                 Tag each set by how many reps you did with that weight. When a weight you could only lift 8 times starts
-                going for 11, it has moved from Hard to Medium, and it&apos;s time to add a plate.
+                going for 10, it has moved from Hard to Medium, and it&apos;s time to add a plate.
               </p>
             </div>
             <ul className="effort-scale">
