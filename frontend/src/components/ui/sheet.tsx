@@ -70,8 +70,10 @@ export function useSheet(onClose: () => void) {
 
   const dragProps = {
     onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-      // Only phones get the drag; buttons in the bar keep their own clicks.
+      // Only phone bottom sheets get the drag (not full-screen ones); buttons
+      // in the bar keep their own clicks.
       if (!window.matchMedia("(max-width: 559px)").matches) return;
+      if (ref.current?.classList.contains("is-full")) return;
       if ((e.target as HTMLElement).closest("button")) return;
       e.currentTarget.setPointerCapture(e.pointerId);
       drag.current = { startY: e.clientY, lastY: e.clientY, lastT: e.timeStamp, speed: 0 };
@@ -112,6 +114,7 @@ export function useSheet(onClose: () => void) {
  * The sheet itself: a modal dialog holding one form, with a drag handle and
  * title bar on top, `children` as the body and `footer` pinned at the bottom.
  * `focus` is a selector inside the sheet to focus when it opens.
+ * `fullOnPhone` fills the whole screen on phones instead of a bottom sheet.
  */
 export function Sheet({
   sheet,
@@ -121,6 +124,7 @@ export function Sheet({
   onSubmit,
   onChange,
   footer,
+  fullOnPhone = false,
   children,
 }: {
   sheet: SheetControls;
@@ -131,6 +135,7 @@ export function Sheet({
   /** Lets typing clear a field's error (see useFormSubmit). */
   onChange?: (event: React.ChangeEvent<HTMLFormElement>) => void;
   footer: React.ReactNode;
+  fullOnPhone?: boolean;
   children: React.ReactNode;
 }) {
   const { ref, close, dragProps } = sheet;
@@ -149,7 +154,7 @@ export function Sheet({
   return (
     <dialog
       ref={ref}
-      className="wdialog"
+      className={fullOnPhone ? "wdialog is-full" : "wdialog"}
       aria-labelledby={`${id}-heading`}
       onCancel={(e) => {
         // Esc: play the closing animation instead of vanishing.

@@ -11,6 +11,16 @@
   color: var(--ink);
 }
 
+/* While any popup is open, the page behind it stays put. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.wdialog,
+.vplayer {
+  overscroll-behavior: contain;
+}
+
 .wdialog::backdrop {
   background: rgb(0 0 0 / 0.45);
 }
@@ -294,6 +304,61 @@
 
   .wsheet-bar {
     padding-top: 6px;
+  }
+
+  /* Full screen (add and edit workout): no handle, no drag, a smaller title,
+     compact day picker and footer buttons, footer kept at the bottom. */
+  .wdialog.is-full {
+    height: var(--visible-height, 100dvh);
+    max-height: none;
+    margin: 0;
+    border-width: 0;
+    border-radius: 0;
+  }
+
+  .wdialog.is-full .wsheet {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .wdialog.is-full .wsheet-body {
+    flex: 1;
+    align-content: start;
+  }
+
+  .wdialog.is-full .wsheet-grab {
+    padding-top: env(safe-area-inset-top);
+    cursor: auto;
+    touch-action: auto;
+  }
+
+  .wdialog.is-full .wsheet-handle {
+    display: none;
+  }
+
+  .wdialog.is-full .wsheet-bar {
+    padding: 8px 6px 8px 16px;
+  }
+
+  .wdialog.is-full .wsheet-bar h2 {
+    font-size: 19px;
+  }
+
+  .wdialog.is-full .wsheet-day {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .wdialog.is-full .wsheet-day-dot {
+    width: 26px;
+    height: 26px;
+  }
+
+  .wdialog.is-full .wsheet-foot .btn {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 15px;
   }
 }
 

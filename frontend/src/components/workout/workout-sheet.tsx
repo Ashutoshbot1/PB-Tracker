@@ -14,8 +14,8 @@ import { ConfirmButton } from "@/components/ui/confirm-button";
 export type SheetFocus = "title" | "day" | "description";
 
 /**
- * Add or edit a workout in one sheet: a centred dialog on wide screens, a
- * bottom sheet on phones. Without `workout` it creates one (Cancel at the
+ * Add or edit a workout in one sheet: a centred dialog on wide screens, full
+ * screen on phones. Without `workout` it creates one (Cancel at the
  * bottom); with it, it edits that workout (Delete at the bottom).
  */
 export function WorkoutSheet({
@@ -89,6 +89,7 @@ export function WorkoutSheet({
       onSubmit={onSubmit}
       onChange={onChange}
       footer={footer}
+      fullOnPhone
     >
       <FormError state={state} />
       {remove.error && (
