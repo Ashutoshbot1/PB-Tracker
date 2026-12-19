@@ -4,15 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { DumbbellIcon, HomeIcon, SettingsIcon } from "@/components/ui/icons";
+import { useHideBarsOnScroll } from "@/hooks/use-hide-bars-on-scroll";
 
 /**
  * Main menu for signed-in pages: a slim icon rail on the left on desktop
  * (names show on hover or keyboard focus), a tab bar at the bottom on phones.
  * Profile is the user's photo in the tab bar; on the rail it is a settings
- * icon at the bottom, since the photo sits in the top bar there.
+ * icon at the bottom, since the photo sits in the top bar there. On phones the
+ * top bar and tab bar step aside while the page scrolls.
  */
 export function AppNav({ profilePicture }: { profilePicture?: string | null }) {
   const pathname = usePathname();
+  useHideBarsOnScroll();
   const items = [
     {
       href: "/home",

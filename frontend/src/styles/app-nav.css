@@ -209,3 +209,38 @@ body:has(.app-nav) .dock {
     transition: none;
   }
 }
+
+/* Phones: the top bar and tab bar slide away while the page scrolls and come
+   back when it stops (see useHideBarsOnScroll). The docked Add exercise
+   button follows the tab bar down. */
+@media (max-width: 899px) {
+  .topbar,
+  .app-nav,
+  body:has(.app-nav) .dock {
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :root[data-bars="hidden"] .topbar {
+    transform: translateY(-100%);
+  }
+
+  :root[data-bars="hidden"] .app-nav {
+    transform: translateY(100%);
+  }
+
+}
+
+/* The dock is only fixed to the bottom below 640px; wider, it sits in the page. */
+@media (max-width: 639px) {
+  :root[data-bars="hidden"] body:has(.app-nav) .dock {
+    transform: translateY(var(--tabbar-h));
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .topbar,
+  .app-nav,
+  body:has(.app-nav) .dock {
+    transition: none;
+  }
+}
