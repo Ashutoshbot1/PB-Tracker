@@ -18,3 +18,18 @@ export function isWeekday(value: unknown): value is Weekday {
 export function weekdayName(day: string | null | undefined): string | null {
   return WEEKDAYS.find((d) => d.value === day)?.long ?? null;
 }
+
+/**
+ * Orders workouts Monday to Sunday. Workouts without a day come after all the
+ * planned ones. Within a day, and among those without one, the newest is last.
+ */
+export function compareByWeekday(
+  a: { id: number; day?: Weekday | null },
+  b: { id: number; day?: Weekday | null },
+): number {
+  const rank = (day?: Weekday | null) => {
+    const index = WEEKDAYS.findIndex((d) => d.value === day);
+    return index === -1 ? WEEKDAYS.length : index;
+  };
+  return rank(a.day) - rank(b.day) || a.id - b.id;
+}

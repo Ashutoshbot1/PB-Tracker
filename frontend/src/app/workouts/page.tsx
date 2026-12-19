@@ -4,6 +4,7 @@ import { WorkoutCard } from "@/components/workout/workout-card";
 import { NewWorkoutButton } from "@/components/workout/workout-sheet";
 import { getWorkouts, requireUserId } from "@/lib/data";
 import { plural } from "@/lib/format";
+import { compareByWeekday } from "@/lib/weekday";
 
 export const metadata: Metadata = {
   title: "My workouts",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function WorkoutsPage() {
   await requireUserId("/workouts");
-  const workouts = await getWorkouts();
+  const workouts = (await getWorkouts()).toSorted(compareByWeekday);
 
   return (
     <div className="stack" style={{ ["--stack" as string]: "40px" }}>
