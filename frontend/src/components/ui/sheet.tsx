@@ -14,6 +14,45 @@ export type SheetControls = ReturnType<typeof useSheet>;
  * it springs back. Every way of closing plays the same slide out, then calls
  * `onClose` so the parent can unmount it.
  */
+/**
+ * Keeps a phone sheet above the on-screen keyboard. Browsers shrink only the
+ * visual viewport when the keyboard opens, so a sheet pinned to the bottom
+ * would sit behind it. This lifts the sheet by the keyboard's height, caps its
+ * height to what is still visible, and keeps the focused field in view.
+ */
+function useKeyboardInset(ref: React.RefObject<HTMLDialogElement | null>) {
+  useEffect(() => {
+    const dialog = ref.current;
+    const viewport = window.visualViewport;
+    if (!dialog || !viewport) return;
+
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const keyboard = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+        dialog.style.setProperty("--keyboard", `${Math.round(keyboard)}px`);
+        dialog.style.setProperty("--visible-height", `${Math.round(viewport.height)}px`);
+        const field = document.activeElement;
+        if (keyboard > 0 && field instanceof HTMLElement && dialog.contains(field)) {
+          field.scrollIntoView({ block: "nearest" });
+        }
+      });
+    };
+
+    update();
+    viewport.addEventListener("resize", update);
+    viewport.addEventListener("scroll", update);
+    dialog.addEventListener("focusin", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      viewport.removeEventListener("resize", update);
+      viewport.removeEventListener("scroll", update);
+      dialog.removeEventListener("focusin", update);
+    };
+  }, [ref]);
+}
+
 export function useSheet(onClose: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
   const closing = useRef(false);
@@ -104,6 +143,8 @@ export function Sheet({
     // Only on open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useKeyboardInset(ref);
 
   return (
     <dialog
