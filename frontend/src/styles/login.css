@@ -50,6 +50,10 @@
   display: flex;
   justify-content: center;
   min-height: 44px;
+  /* Google's button is a light-scheme iframe. On the dark theme the browser
+     would paint a white box behind it to match schemes; keeping the slot
+     light lets the iframe stay see-through around the pill. */
+  color-scheme: light;
 }
 
 .auth-stage-note {
