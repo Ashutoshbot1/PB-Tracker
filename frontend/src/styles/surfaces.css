@@ -146,6 +146,25 @@
 
 /* ---------- Skeleton ---------- */
 
+.api-readiness {
+  padding-block: 12px;
+}
+
+.api-readiness p {
+  margin-block: 8px;
+}
+
+.api-readiness-skeleton {
+  width: min(100%, 240px);
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .api-readiness .skeleton {
+    animation: none;
+  }
+}
+
 .skeleton {
   border-radius: var(--radius);
   background: var(--paper-2);

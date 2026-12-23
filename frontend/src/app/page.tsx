@@ -6,7 +6,6 @@ import { Faq, type FaqItem } from "@/components/landing/faq";
 import { JsonLd } from "@/components/landing/json-ld";
 import { SectionNav, type SectionLink } from "@/components/landing/section-nav";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { WakeApi } from "@/components/ui/wake-api";
 import { effortLabel } from "@/lib/effort";
 import { formatKg } from "@/lib/format";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -114,7 +113,6 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={structuredData} />
-      <WakeApi />
       <header className="topbar has-subnav">
         <div className="wrap wrap-wide topbar-inner topbar-home">
           <Brand />

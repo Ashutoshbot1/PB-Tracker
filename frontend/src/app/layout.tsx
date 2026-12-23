@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Archivo_Black, IBM_Plex_Mono } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { THEME_COLOR, themeScript } from "@/lib/theme";
+import { ApiReadiness } from "@/components/ui/api-readiness";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -76,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {children}
+        <ApiReadiness>{children}</ApiReadiness>
       </body>
     </html>
   );
