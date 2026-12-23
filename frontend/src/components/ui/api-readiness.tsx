@@ -2,10 +2,16 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState, useTransition, type ReactNode } from "react";
+import { Brand } from "@/components/ui/brand";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { WarmUpReps } from "@/components/ui/warm-up-reps";
 
 type Readiness = "checking" | "ready" | "unavailable";
 
-const ReadinessContext = createContext<Readiness>("checking");
+const ReadinessContext = createContext<{ status: Readiness; retry: () => void }>({
+  status: "checking",
+  retry: () => {},
+});
 const MAX_CHECKS = 4;
 const RETRY_DELAY_MS = 30_000;
 const API_PAGE_PREFIXES = ["/login", "/home", "/account", "/workouts", "/users"];
@@ -19,10 +25,12 @@ export function ApiReadiness({ children }: { children: ReactNode }) {
   const needsApi = API_PAGE_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
-  return needsApi ? <ApiReadinessGate>{children}</ApiReadinessGate> : children;
+  return needsApi ? (
+    <ApiReadinessGate inline={pathname === "/login"}>{children}</ApiReadinessGate>
+  ) : children;
 }
 
-function ApiReadinessGate({ children }: { children: ReactNode }) {
+function ApiReadinessGate({ children, inline }: { children: ReactNode; inline: boolean }) {
   const router = useRouter();
   const [status, setStatus] = useState<Readiness>("checking");
   const [attempt, setAttempt] = useState(0);
@@ -71,25 +79,50 @@ function ApiReadinessGate({ children }: { children: ReactNode }) {
   }, [attempt, router]);
 
   const visibleStatus = refreshing ? "checking" : status;
+  function retry() {
+    setStatus("checking");
+    setAttempt((previous) => previous + 1);
+  }
+
   return (
-    <ReadinessContext.Provider value={visibleStatus}>
-      {visibleStatus === "ready" ? children : (
-        <main id="main" className="wrap api-readiness">
-          {visibleStatus === "checking" ? (
-            <div role="status">
-              <div className="skeleton api-readiness-skeleton" aria-hidden="true" />
-              <p>Connecting to PB Tracker...</p>
+    <ReadinessContext.Provider value={{ status: visibleStatus, retry }}>
+      {inline || visibleStatus === "ready" ? children : (
+        <>
+          <header className="topbar">
+            <div className="wrap topbar-inner">
+              <Brand />
+              <ThemeToggle />
             </div>
-          ) : (
-            <>
-              <p role="alert">PB Tracker is temporarily unavailable.</p>
-              <button className="btn" type="button" onClick={() => {
-                setStatus("checking");
-                setAttempt((previous) => previous + 1);
-              }}>Try again</button>
-            </>
-          )}
-        </main>
+          </header>
+          <main id="main" className="wrap api-readiness">
+            {visibleStatus === "checking" ? (
+              <>
+                <p className="eyebrow" role="status">Connecting to PB Tracker&hellip;</p>
+                <WarmUpReps />
+                <div className="api-readiness-preview" aria-hidden="true">
+                  <div className="skeleton api-readiness-title" />
+                  <div className="skeleton api-readiness-summary" />
+                  <div className="api-readiness-rows">
+                    {[0, 1, 2].map((row) => (
+                      <div className="api-readiness-row" key={row}>
+                        <div className="skeleton api-readiness-row-mark" />
+                        <div className="api-readiness-row-copy">
+                          <div className="skeleton" />
+                          <div className="skeleton" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <p role="alert">PB Tracker is temporarily unavailable.</p>
+                <button className="btn btn-primary" type="button" onClick={retry}>Try again</button>
+              </>
+            )}
+          </main>
+        </>
       )}
     </ReadinessContext.Provider>
   );

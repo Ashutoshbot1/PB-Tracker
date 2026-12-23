@@ -56,6 +56,53 @@
   color-scheme: light;
 }
 
+.gsi-readiness {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.gsi-readiness > p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.skeleton.gsi-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 400px);
+  min-height: 44px;
+  padding: 0 12px 0 16px;
+  border-radius: 999px;
+}
+
+.gsi-placeholder span {
+  display: block;
+  background: var(--ink);
+  opacity: 0.14;
+}
+
+.gsi-placeholder span:first-child {
+  width: min(48%, 136px);
+  height: 8px;
+  border-radius: 4px;
+}
+
+.gsi-placeholder span:last-child {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsi-placeholder {
+    animation: none;
+  }
+}
+
 .auth-stage-note {
   margin-top: 12px;
   font-size: 13px;

@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { signInWithGoogle } from "@/app/actions/auth";
 import { useApiReadiness } from "@/components/ui/api-readiness";
+import { WarmUpReps } from "@/components/ui/warm-up-reps";
 
 interface GoogleCredentialResponse {
   credential?: string;
@@ -47,9 +48,30 @@ declare global {
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
 export function GoogleSignIn({ next }: { next: string }) {
-  const readiness = useApiReadiness();
-  if (!CLIENT_ID || readiness === "ready") return <GoogleButton next={next} />;
-  return <div className="gsi-slot" aria-hidden="true" />;
+  const { status, retry } = useApiReadiness();
+  if (!CLIENT_ID || status === "ready") return <GoogleButton next={next} />;
+
+  if (status === "unavailable") {
+    return (
+      <div className="gsi-readiness">
+        <p className="form-error" role="alert">Sign-in is temporarily unavailable.</p>
+        <button className="btn btn-primary" type="button" onClick={retry}>Try again</button>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="gsi-readiness" role="status">
+        <div className="skeleton gsi-placeholder" aria-hidden="true">
+          <span />
+          <span />
+        </div>
+        <p>Connecting to PB Tracker&hellip;</p>
+      </div>
+      <WarmUpReps />
+    </>
+  );
 }
 
 function GoogleButton({ next }: { next: string }) {

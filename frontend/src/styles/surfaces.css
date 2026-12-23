@@ -147,16 +147,124 @@
 /* ---------- Skeleton ---------- */
 
 .api-readiness {
-  padding-block: 12px;
+  padding-block: 36px;
 }
 
 .api-readiness p {
   margin-block: 8px;
 }
 
-.api-readiness-skeleton {
-  width: min(100%, 240px);
+.warm-up-reps {
+  max-width: 400px;
+  margin: 18px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.api-readiness > .warm-up-reps {
+  margin-inline: 0;
+}
+
+.warm-up-reps-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.warm-up-reps-row h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.warm-up-reps-row .btn {
+  min-height: 44px;
+  min-width: 64px;
+}
+
+.warm-up-reps-score {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.warm-up-reps-feedback {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.warm-up-reps-track {
+  position: relative;
+  height: 16px;
+  margin-block: 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.warm-up-reps-target {
+  position: absolute;
+  inset: 0 35% 0 45%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.warm-up-reps-marker {
+  position: absolute;
+  top: -3px;
+  left: 4%;
+  width: 6px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper-2);
+}
+
+.api-readiness-preview {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.api-readiness-title {
+  width: min(72%, 290px);
+  height: 36px;
+}
+
+.api-readiness-summary {
+  width: min(90%, 360px);
   height: 12px;
+}
+
+.api-readiness-rows {
+  margin-top: 16px;
+}
+
+.api-readiness-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  border-top: 1px solid var(--paper-2);
+}
+
+.api-readiness-row-mark {
+  height: 34px;
+}
+
+.api-readiness-row-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.api-readiness-row-copy > div {
+  height: 10px;
+  width: min(72%, 210px);
+}
+
+.api-readiness-row-copy > div:last-child {
+  width: min(48%, 130px);
 }
 
 @media (prefers-reduced-motion: reduce) {
