@@ -56,6 +56,19 @@
   color-scheme: light;
 }
 
+.gsi-skeleton {
+  width: min(100%, 400px);
+  height: 44px;
+  margin-inline: auto;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsi-skeleton {
+    animation: none;
+  }
+}
+
 .auth-stage-note {
   margin-top: 12px;
   font-size: 13px;

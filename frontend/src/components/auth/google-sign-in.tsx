@@ -46,6 +46,69 @@ declare global {
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
 export function GoogleSignIn({ next }: { next: string }) {
+  const [readiness, setReadiness] = useState<"checking" | "ready" | "unavailable">("checking");
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (!CLIENT_ID) return;
+
+    const controller = new AbortController();
+    const deadline = Date.now() + 60_000;
+    let timer: ReturnType<typeof setTimeout>;
+
+    async function check() {
+      try {
+        const response = await fetch("/api/readiness", {
+          cache: "no-store",
+          signal: AbortSignal.any([
+            controller.signal,
+            AbortSignal.timeout(Math.min(7_000, Math.max(1, deadline - Date.now()))),
+          ]),
+        });
+        if (response.ok && (await response.json())?.ready === true) {
+          if (!controller.signal.aborted) setReadiness("ready");
+          return;
+        }
+      } catch {
+        // Retry while the API starts.
+      }
+
+      if (controller.signal.aborted) return;
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) setReadiness("unavailable");
+      else timer = setTimeout(check, Math.min(2_000, remaining));
+    }
+
+    void check();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [attempt]);
+
+  if (!CLIENT_ID || readiness === "ready") return <GoogleButton next={next} />;
+
+  if (readiness === "unavailable") {
+    return (
+      <>
+        <p className="form-error" role="alert">Sign-in is temporarily unavailable.</p>
+        <button className="btn" type="button" onClick={() => {
+          setReadiness("checking");
+          setAttempt((previous) => previous + 1);
+        }}>Try again</button>
+      </>
+    );
+  }
+
+  return (
+    <div role="status">
+      <div className="skeleton gsi-skeleton" aria-hidden="true" />
+      <p className="auth-stage-note">Getting sign-in ready…</p>
+    </div>
+  );
+}
+
+function GoogleButton({ next }: { next: string }) {
   const slot = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [scriptFailed, setScriptFailed] = useState(false);

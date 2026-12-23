@@ -29,7 +29,9 @@ export async function signInWithGoogle(credential: string, next: string): Promis
     if (!token) return { error: "Sign-in worked but no session was created. Please try again." };
     await setSessionToken(token);
   } catch (error) {
-    if (error instanceof ApiError && error.status === 503) return { error: error.message };
+    if (error instanceof ApiError && [502, 503, 504].includes(error.status)) {
+      return { error: "Sign-in is temporarily unavailable. Please try again." };
+    }
     return { error: "We couldn't verify your Google account. Please try again." };
   }
 
